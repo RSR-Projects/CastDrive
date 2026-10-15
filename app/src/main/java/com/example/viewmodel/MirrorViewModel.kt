@@ -79,7 +79,7 @@ class MirrorViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setRole(role: AppRole) {
         _currentRole.value = role
-        if (role == AppRole.RECEIVER) {
+        if (role == AppRole.RECEIVER || role == AppRole.PC_DISPLAY) {
             networkManager.startListeningForDevices(viewModelScope)
         } else {
             networkManager.stopListening()
@@ -93,6 +93,15 @@ class MirrorViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setScaleMode(mode: ScaleMode) {
         _scaleMode.value = mode
+    }
+
+    fun cycleScaleMode() {
+        val nextMode = when (_scaleMode.value) {
+            ScaleMode.FIT -> ScaleMode.FILL
+            ScaleMode.FILL -> ScaleMode.ORIGINAL
+            ScaleMode.ORIGINAL -> ScaleMode.FIT
+        }
+        _scaleMode.value = nextMode
     }
 
     fun cycleRotation() {
@@ -221,6 +230,10 @@ class MirrorViewModel(application: Application) : AndroidViewModel(application) 
 
     fun sendTouch(action: String, xNorm: Float, yNorm: Float) {
         streamClient.sendTouch(action, xNorm, yNorm)
+    }
+
+    fun sendScroll(deltaY: Float) {
+        streamClient.sendScroll(deltaY)
     }
 
     fun sendKey(key: String) {

@@ -281,6 +281,17 @@ class StreamClient {
         }
     }
 
+    fun sendScroll(deltaY: Float) {
+        val out = outputStream ?: return
+        clientScope?.launch(Dispatchers.IO) {
+            try {
+                val msg = "SCROLL $deltaY\n"
+                out.write(msg.toByteArray(Charsets.US_ASCII))
+                out.flush()
+            } catch (ignored: Exception) {}
+        }
+    }
+
     fun sendKey(key: String) {
         val out = outputStream ?: return
         clientScope?.launch(Dispatchers.IO) {

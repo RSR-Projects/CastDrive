@@ -16,3 +16,12 @@
 local.properties
 .env
 debug.keystore
+
+# Build & binary outputs
+*.apk
+*.exe
+bin-release/
+bin-release-standalone/
+desktop-client/bin/
+desktop-client/obj/
+**/build/

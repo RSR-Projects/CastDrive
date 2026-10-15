@@ -4,6 +4,7 @@ enum class AppRole {
     SENDER,    // Phone broadcasting screen
     RECEIVER,  // Car stereo receiving screen
     WEB_GUIDE, // Instructions for car stereo browser
+    PC_DISPLAY,// Use phone as second display for PC (spacedesk style)
     GUIDE      // Setup & troubleshooting guide
 }
 
@@ -48,6 +49,7 @@ data class DiscoveredDevice(
     val port: Int = 8088,
     val webPort: Int = 8080,
     val connectionType: ConnectionType = ConnectionType.UNKNOWN,
+    val role: String = "sender",
     val lastSeenMs: Long = System.currentTimeMillis()
 )
 

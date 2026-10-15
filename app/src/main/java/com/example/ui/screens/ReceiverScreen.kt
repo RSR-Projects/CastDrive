@@ -72,6 +72,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -124,6 +128,7 @@ fun ReceiverScreen(
     onToggleFullscreen: () -> Unit = {},
     onSendTouch: (action: String, xNorm: Float, yNorm: Float) -> Unit = { _, _, _ -> },
     onSendKey: (key: String) -> Unit = {},
+    onSendScroll: (deltaY: Float) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -147,7 +152,8 @@ fun ReceiverScreen(
                     onToggleHud = onToggleHud,
                     onToggleFullscreen = onToggleFullscreen,
                     onSendTouch = onSendTouch,
-                    onSendKey = onSendKey
+                    onSendKey = onSendKey,
+                    onSendScroll = onSendScroll
                 )
             }
             else -> {
@@ -556,7 +562,7 @@ private fun ReceiverSetupView(
 }
 
 @Composable
-private fun LiveMirrorViewport(
+fun LiveMirrorViewport(
     bitmap: Bitmap?,
     scaleMode: ScaleMode,
     rotationAngle: Int,
@@ -569,7 +575,8 @@ private fun LiveMirrorViewport(
     onToggleHud: () -> Unit,
     onToggleFullscreen: () -> Unit,
     onSendTouch: (action: String, xNorm: Float, yNorm: Float) -> Unit,
-    onSendKey: (key: String) -> Unit
+    onSendKey: (key: String) -> Unit,
+    onSendScroll: (deltaY: Float) -> Unit = {}
 ) {
     var controlsVisible by remember { mutableStateOf(true) }
 
@@ -586,43 +593,35 @@ private fun LiveMirrorViewport(
             .fillMaxSize()
             .background(Color.Black)
             .pointerInput(bitmap, scaleMode, rotationAngle) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    val (normX, normY) = calculateNormCoords(
-                        down.position,
-                        size.width.toFloat(),
-                        size.height.toFloat(),
-                        bitmap,
-                        scaleMode,
-                        rotationAngle
-                    )
-                    onSendTouch("down", normX, normY)
-
-                    val pointerId = down.id
+                awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent()
-                        val change = event.changes.firstOrNull { it.id == pointerId } ?: break
-                        if (change.pressed) {
-                            val (currX, currY) = calculateNormCoords(
-                                change.position,
-                                size.width.toFloat(),
-                                size.height.toFloat(),
-                                bitmap,
-                                scaleMode,
-                                rotationAngle
-                            )
-                            onSendTouch("move", currX, currY)
-                        } else {
-                            val (upX, upY) = calculateNormCoords(
-                                change.position,
-                                size.width.toFloat(),
-                                size.height.toFloat(),
-                                bitmap,
-                                scaleMode,
-                                rotationAngle
-                            )
-                            onSendTouch("up", upX, upY)
-                            break
+                        val change = event.changes.firstOrNull() ?: continue
+
+                        val (normX, normY) = calculateNormCoords(
+                            change.position,
+                            size.width.toFloat(),
+                            size.height.toFloat(),
+                            bitmap,
+                            scaleMode,
+                            rotationAngle
+                        )
+
+                        if (event.type == PointerEventType.Scroll) {
+                            val scrollDeltaY = change.scrollDelta.y
+                            if (scrollDeltaY != 0f) {
+                                onSendScroll(scrollDeltaY)
+                            }
+                        } else if (change.changedToDown()) {
+                            controlsVisible = true
+                            onSendTouch("down", normX, normY)
+                        } else if (change.changedToUp()) {
+                            onSendTouch("up", normX, normY)
+                        } else if (change.pressed) {
+                            onSendTouch("move", normX, normY)
+                        } else if (change.type == PointerType.Mouse || change.type == PointerType.Stylus) {
+                            // Non-pressed mouse pointer / stylus hover movement
+                            onSendTouch("hover", normX, normY)
                         }
                     }
                 }
@@ -899,6 +898,23 @@ private fun calculateNormCoords(
         )
     }
 
+    // Un-rotate touchPos around canvas center if display is rotated
+    val rotatedPos = if (rotationAngle % 360 != 0) {
+        val centerX = canvasW / 2f
+        val centerY = canvasH / 2f
+        val rad = Math.toRadians(-rotationAngle.toDouble())
+        val cos = Math.cos(rad).toFloat()
+        val sin = Math.sin(rad).toFloat()
+        val dx = touchPos.x - centerX
+        val dy = touchPos.y - centerY
+        androidx.compose.ui.geometry.Offset(
+            centerX + (dx * cos - dy * sin),
+            centerY + (dx * sin + dy * cos)
+        )
+    } else {
+        touchPos
+    }
+
     val bmpW = if (rotationAngle % 180 == 0) bitmap.width.toFloat() else bitmap.height.toFloat()
     val bmpH = if (rotationAngle % 180 == 0) bitmap.height.toFloat() else bitmap.width.toFloat()
 
@@ -927,8 +943,8 @@ private fun calculateNormCoords(
         }
     }
 
-    val xInFrame = (touchPos.x - offsetX).coerceIn(0f, destW)
-    val yInFrame = (touchPos.y - offsetY).coerceIn(0f, destH)
+    val xInFrame = (rotatedPos.x - offsetX).coerceIn(0f, destW)
+    val yInFrame = (rotatedPos.y - offsetY).coerceIn(0f, destH)
 
     val normX = if (destW > 0) (xInFrame / destW).coerceIn(0f, 1f) else 0f
     val normY = if (destH > 0) (yInFrame / destH).coerceIn(0f, 1f) else 0f

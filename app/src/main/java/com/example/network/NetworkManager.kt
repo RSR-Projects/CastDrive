@@ -23,6 +23,7 @@ import org.json.JSONObject
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.net.NetworkInterface
 import java.util.Collections
 
@@ -42,6 +43,7 @@ class NetworkManager(private val context: Context) {
 
     private var broadcastJob: Job? = null
     private var listenJob: Job? = null
+    private var pruneJob: Job? = null
     private var multicastLock: WifiManager.MulticastLock? = null
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
@@ -229,12 +231,26 @@ class NetworkManager(private val context: Context) {
             Log.w(TAG, "Could not acquire multicast lock", e)
         }
 
+        // Periodic pruning of stale devices (>8 seconds without beacon)
+        pruneJob = scope.launch(Dispatchers.IO) {
+            while (isActive) {
+                delay(3000)
+                val now = System.currentTimeMillis()
+                val current = _discoveredDevices.value
+                val fresh = current.filter { now - it.lastSeenMs < 8000L }
+                if (fresh.size != current.size) {
+                    _discoveredDevices.value = fresh
+                }
+            }
+        }
+
         listenJob = scope.launch(Dispatchers.IO) {
             var socket: DatagramSocket? = null
             try {
-                socket = DatagramSocket(UDP_DISCOVERY_PORT).apply {
-                    broadcast = true
+                socket = DatagramSocket(null).apply {
                     reuseAddress = true
+                    broadcast = true
+                    bind(InetSocketAddress(UDP_DISCOVERY_PORT))
                 }
                 val buffer = ByteArray(2048)
 
@@ -248,14 +264,17 @@ class NetworkManager(private val context: Context) {
                         val bType = json.optString("type")
                         val legacyType = json.optString("legacyType")
                         val isBeacon = bType == "castdrive_beacon" || bType == "automirror_beacon" || legacyType == "automirror_beacon"
-                        if (isBeacon && json.optString("role") == "sender") {
-                            val name = json.optString("name", "Phone")
+                        val role = json.optString("role", "sender")
+
+                        if (isBeacon && (role == "sender" || role == "pc_display_server" || role == "receiver")) {
+                            val defaultName = if (role == "pc_display_server") "CastDrive PC" else "Phone"
+                            val name = json.optString("name", defaultName)
                             val packetSenderIp = packet.address?.hostAddress ?: ""
                             val jsonIp = json.optString("ip", "")
                             val ip = if (jsonIp.isNotEmpty() && jsonIp != "127.0.0.1") jsonIp else packetSenderIp
                             if (ip.isEmpty() || ip == "127.0.0.1") continue
 
-                            val tcpPort = json.optInt("tcpPort", STREAM_TCP_PORT)
+                            val tcpPort = json.optInt("tcpPort", json.optInt("port", STREAM_TCP_PORT))
                             val webPort = json.optInt("webPort", STREAM_HTTP_PORT)
 
                             val isUsb = ip.startsWith("192.168.42.")
@@ -272,6 +291,7 @@ class NetworkManager(private val context: Context) {
                                 port = tcpPort,
                                 webPort = webPort,
                                 connectionType = connType,
+                                role = role,
                                 lastSeenMs = System.currentTimeMillis()
                             )
 
@@ -300,6 +320,8 @@ class NetworkManager(private val context: Context) {
     fun stopListening() {
         listenJob?.cancel()
         listenJob = null
+        pruneJob?.cancel()
+        pruneJob = null
         try {
             if (multicastLock?.isHeld == true) {
                 multicastLock?.release()

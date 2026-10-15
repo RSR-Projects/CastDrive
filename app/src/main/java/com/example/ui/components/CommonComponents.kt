@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Speed
@@ -208,6 +209,16 @@ fun RoleSelectorTabs(
             isSelected = selectedRole == AppRole.WEB_GUIDE,
             testTag = "tab_web_guide",
             onClick = { onRoleSelected(AppRole.WEB_GUIDE) },
+            modifier = Modifier.widthIn(min = 82.dp)
+        )
+
+        RoleTabItem(
+            title = "PC Display",
+            subtitle = "Second Screen",
+            icon = Icons.Default.DesktopWindows,
+            isSelected = selectedRole == AppRole.PC_DISPLAY,
+            testTag = "tab_pc_display",
+            onClick = { onRoleSelected(AppRole.PC_DISPLAY) },
             modifier = Modifier.widthIn(min = 82.dp)
         )
 

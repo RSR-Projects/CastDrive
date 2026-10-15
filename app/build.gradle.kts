@@ -13,8 +13,8 @@ android {
     applicationId = "com.aistudio.automirror.cxkmv"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.0.1"
+    versionCode = 3
+    versionName = "2.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -46,6 +46,10 @@ android {
       val releaseKeystore = signingConfigs.getByName("release")
       if (releaseKeystore.storeFile?.exists() == true) {
         signingConfig = releaseKeystore
+      } else {
+        // Fallback to existing repository debug.keystore when custom release keystore is not provided
+        // Ensures the generated APK is signed with the existing certificate and installable on devices
+        signingConfig = signingConfigs.getByName("debugConfig")
       }
     }
     debug { signingConfig = signingConfigs.getByName("debugConfig") }

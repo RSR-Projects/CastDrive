@@ -44,6 +44,7 @@ import com.example.model.AppRole
 import com.example.stream.ClientState
 import com.example.ui.components.AppHeader
 import com.example.ui.components.RoleSelectorTabs
+import com.example.ui.screens.PcDisplayScreen
 import com.example.ui.screens.ReceiverScreen
 import com.example.ui.screens.SenderScreen
 import com.example.ui.screens.SetupGuideScreen
@@ -242,13 +243,39 @@ fun MainAppScreen(
                             onCycleRotation = { viewModel.cycleRotation() },
                             onToggleHud = { viewModel.toggleHud() },
                             onSendTouch = { action, x, y -> viewModel.sendTouch(action, x, y) },
-                            onSendKey = { key -> viewModel.sendKey(key) }
+                            onSendKey = { key -> viewModel.sendKey(key) },
+                            onSendScroll = { deltaY -> viewModel.sendScroll(deltaY) }
                         )
                     }
                     AppRole.WEB_GUIDE -> {
                         WebGuideScreen(
                             primaryNetwork = primaryNetwork,
                             isMirroring = isMirroring
+                        )
+                    }
+                    AppRole.PC_DISPLAY -> {
+                        PcDisplayScreen(
+                            clientState = receiverState,
+                            latestFrame = receiverFrame,
+                            stats = receiverStats,
+                            scaleMode = scaleMode,
+                            rotationAngle = rotationAngle,
+                            showHud = showHud,
+                            discoveredDevices = discoveredDevices,
+                            manualIpInput = manualIpInput,
+                            isFullscreen = isFullscreen,
+                            onToggleFullscreen = { isFullscreen = !isFullscreen },
+                            onManualIpChange = { viewModel.setManualIp(it) },
+                            onConnectToDevice = { viewModel.connectToDevice(it) },
+                            onConnectManualIp = { viewModel.connectToManualIp(it) },
+                            onConnectUsbTethering = { viewModel.connectToUsbTetheringDefault() },
+                            onDisconnect = { viewModel.disconnectReceiver() },
+                            onCycleScaleMode = { viewModel.cycleScaleMode() },
+                            onCycleRotation = { viewModel.cycleRotation() },
+                            onToggleHud = { viewModel.toggleHud() },
+                            onSendTouch = { action, x, y -> viewModel.sendTouch(action, x, y) },
+                            onSendKey = { key -> viewModel.sendKey(key) },
+                            onSendScroll = { deltaY -> viewModel.sendScroll(deltaY) }
                         )
                     }
                     AppRole.GUIDE -> {

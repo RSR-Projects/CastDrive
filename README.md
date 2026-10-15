@@ -15,9 +15,13 @@
 
 ## 📥 Download
 
-**Latest release: CastDrive v1.0.0**
+**Latest release: CastDrive v2.0.0**
 
-[⬇️ Download CastDrive v1.0.0](../../releases/latest)
+- [📱 **Download CastDrive v2.0.0 Android APK** (CastDrive.apk)](./CastDrive.apk)
+- [💻 **Download CastDrive v2.0.0 Windows Receiver & Server (.exe)** (CastDrive.exe)](./CastDrive.exe)
+- [📦 **GitHub Releases**](../../releases/latest)
+
+> **Note regarding F-Droid:** CastDrive is distributed through the **RSR-Projects custom F-Droid repository** (not the official F-Droid default catalogue).
 
 ## 🎬 CastDrive Demo
 
@@ -26,35 +30,31 @@
 
 # CastDrive
 
-### Android screen mirroring for cars, Android devices and browsers
+### Android screen mirroring & Spacedesk-style PC second display
 
-**CastDrive v1.0.0** is an Android screen-mirroring project designed to turn an Android phone into a real-time streaming transmitter and another Android device, car head unit, tablet, phone, TV, or compatible web browser into a receiver.
+**CastDrive v2.0.0** is an open-source display mirroring and extension platform designed to:
+1. **Mirror Android screens** to cars, other Android devices, Windows PCs, and web browsers.
+2. **Turn Android devices into a high-performance second monitor for Windows PCs** (spacedesk style) with low latency, hardware mouse pointer rendering, and full touch interaction.
 
-The project started as an experiment to make practical, low-latency phone-to-car screen mirroring and gradually evolved through approximately **20 development iterations** involving new features, real-device testing, debugging, performance improvements, UI changes, networking changes, audio testing, touchscreen control, USB tethering, browser-based receiving, and Android Auto experiments.
-
-> **CastDrive was developed entirely from an Android phone using Google AI Studio, without using a PC or Android Studio during the main development process.**
-
-The project is an example of an AI-assisted, phone-first Android development workflow where the human developer directed the project, selected features, tested the application on real hardware, identified problems, and repeatedly guided fixes and improvements.
+The project started as an experiment to make practical, low-latency phone-to-car screen mirroring and gradually evolved with features including native receiver mode, audio streaming, reverse touch and mouse controls, multi-subnet UDP discovery, USB tethering, browser streaming, and Windows desktop integration.
 
 ---
 
 ## 🚀 What is CastDrive?
 
-CastDrive is built around a simple idea:
+CastDrive supports two primary operating directions:
 
-**Your phone is the transmitter. Another screen becomes the receiver.**
+1. **Phone ➔ Receiver Screen (Screen Mirroring)**:
+   - 🚗 Android car stereos / head units
+   - 💻 Windows PC with `CastDrive.exe` native receiver
+   - 📱 Another Android phone or tablet
+   - 🌐 Any modern web browser navigating to `http://<phone-ip>:8080`
+   - 🚘 Android Auto — **Experimental**
 
-Possible receiver environments include:
-
-- 🚗 Android car stereos / head units
-- 📱 Another Android phone
-- 📱 Android tablets
-- 📺 Compatible Android devices
-- 💻 Computers through a web browser
-- 🌐 Compatible browsers on devices connected to the same network
-- 🚘 Android Auto — **Experimental**
-
-The project originally focused on automotive use, but testing showed that the underlying mirroring system can also be useful for general Android-to-device and browser-based screen streaming.
+2. **PC ➔ Android Phone/Tablet (Second Display / Spacedesk Style)**:
+   - 🖥️ Windows PC desktop extension to Android screen over Wi-Fi or USB tethering
+   - 🖱️ Accurate, visible mouse cursor rendering aligned with physical display coordinates
+   - 👆 Reverse touch & mouse click/scroll interaction from Android back to Windows apps
 
 ---
 
@@ -1349,22 +1349,23 @@ It is also about the process of taking an idea, using AI as a development tool, 
 
 # 🚀 Final Status
 
-## CastDrive v1.0.0
+## CastDrive v2.0.0
 
-**Core mirroring:** Working  
-**Native receiver:** Working  
-**Browser receiver:** Working  
-**Wi-Fi:** Working  
-**USB tethering:** Slightly Experimental  
-**Touch:** Working where supported  
-**Browser touch:** Working in tested configuration  
-**Audio:** Working where supported  
-**Browser audio:** Working in tested configuration  
-**Android Auto:** Experimental
+**Core Android Mirroring:** Working  
+**PC Second Display Server (Spacedesk Style):** Working  
+**Hardware Mouse Cursor Rendering:** Repaired & Working  
+**Automatic UDP Local Discovery:** Repaired & Working  
+**Manual IP Fallback Connection:** Working  
+**Windows Native Client (CastDrive.exe):** Working  
+**Native Android Receiver:** Working  
+**Browser Receiver:** Working  
+**Reverse Touch & Mouse Interaction:** Working  
+**System Audio Mirroring:** Working (Android 10+)  
+**USB Tethering (High Performance Mode):** Working  
+**Wi-Fi / Hotspot Streaming:** Working  
+**Android Auto:** Experimental  
 
-This is the first public milestone of CastDrive.
-
-More importantly, it is the result of approximately **20 iterations of building, testing, breaking, fixing and rebuilding.**
+CastDrive v2.0.0 adds comprehensive Windows PC second display support, hardware mouse cursor composition, bidirectional UDP discovery across all network interfaces, and dedicated PC Display UI integration.
 
 ---
 
