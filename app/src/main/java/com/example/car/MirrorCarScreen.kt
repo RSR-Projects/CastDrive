@@ -284,15 +284,15 @@ class MirrorCarScreen(carContext: CarContext) : Screen(carContext), SurfaceCallb
 
             val centerX = w / 2f
             var currentY = cardT + 46f * density
-            canvas.drawText("CASTDRIVE • ANDROID AUTO", centerX, currentY, badgePaint)
+            canvas.drawText(com.example.i18n.CnStrings.get(com.example.R.string.cn_14), centerX, currentY, badgePaint)
             currentY += 40f * density
-            canvas.drawText("Phone Screen Mirroring Standby", centerX, currentY, titlePaint)
+            canvas.drawText(com.example.i18n.CnStrings.get(com.example.R.string.cn_15), centerX, currentY, titlePaint)
             currentY += 34f * density
-            canvas.drawText("Open CastDrive on your phone and tap 'START MIRRORING'", centerX, currentY, subtitlePaint)
+            canvas.drawText(com.example.i18n.CnStrings.get(com.example.R.string.cn_16), centerX, currentY, subtitlePaint)
             currentY += 38f * density
-            canvas.drawText("Your phone screen projects directly to this car display with ultra-low latency", centerX, currentY, hintPaint)
+            canvas.drawText(com.example.i18n.CnStrings.get(com.example.R.string.cn_17), centerX, currentY, hintPaint)
             currentY += 26f * density
-            canvas.drawText("Action Buttons: [Fit / Fill] Scale Mode  •  [Rotate] Orientation  •  [Info] URLs", centerX, currentY, hintPaint)
+            canvas.drawText(com.example.i18n.CnStrings.get(com.example.R.string.cn_18), centerX, currentY, hintPaint)
 
         } catch (e: Exception) {
             Log.w(TAG, "Standby draw error", e)
