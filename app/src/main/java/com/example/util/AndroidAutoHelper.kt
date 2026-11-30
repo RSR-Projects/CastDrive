@@ -59,7 +59,7 @@ object AndroidAutoHelper {
             context.startActivity(settingsIntent)
             Toast.makeText(
                 context,
-                "Go to Apps -> Android Auto in Settings",
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_254),
                 Toast.LENGTH_LONG
             ).show()
             return true
@@ -67,7 +67,7 @@ object AndroidAutoHelper {
             Log.e(TAG, "Could not open settings", e)
             Toast.makeText(
                 context,
-                "Please open phone Settings -> Android Auto",
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_255),
                 Toast.LENGTH_LONG
             ).show()
             return false
