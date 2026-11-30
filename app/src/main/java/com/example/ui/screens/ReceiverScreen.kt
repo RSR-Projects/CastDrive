@@ -211,7 +211,7 @@ private fun ReceiverSetupView(
                 ) {
                     Icon(
                         imageVector = Icons.Default.DirectionsCar,
-                        contentDescription = "Car Stereo",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_317),
                         tint = AutoSkySecondary,
                         modifier = Modifier.size(28.dp)
                     )
@@ -219,13 +219,13 @@ private fun ReceiverSetupView(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Car Stereo Display Mode",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_318),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
                     )
                     Text(
-                        text = "Connects to phone via USB cable or Wi-Fi with sub-50ms latency",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_319),
                         fontSize = 11.sp,
                         color = AutoTextSecondary
                     )
@@ -252,7 +252,7 @@ private fun ReceiverSetupView(
                     )
                     Spacer(modifier = Modifier.width(14.dp))
                     Text(
-                        text = "Connecting to ${clientState.ip}:${clientState.port}...",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_320, clientState.ip, clientState.port),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AutoCyanPrimary
@@ -269,7 +269,7 @@ private fun ReceiverSetupView(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Connection Error: ${clientState.message}",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_321, clientState.message),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = AutoRedAlert,
@@ -303,7 +303,7 @@ private fun ReceiverSetupView(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "1-Tap USB Tethering",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_323),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary,
@@ -319,7 +319,7 @@ private fun ReceiverSetupView(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = "FASTEST • 0ms LAG",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_324),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = AutoGreenOk,
@@ -333,7 +333,7 @@ private fun ReceiverSetupView(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Plug USB cable from phone to stereo and tap below. Uses standard 192.168.42.129 address with ultra-low latency.",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_325),
                     fontSize = 12.sp,
                     color = AutoTextSecondary
                 )
@@ -354,12 +354,12 @@ private fun ReceiverSetupView(
                 ) {
                     Icon(
                         imageVector = Icons.Default.CastConnected,
-                        contentDescription = "Connect",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_327),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "CONNECT USB MIRROR (192.168.42.129)",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_328),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -384,14 +384,14 @@ private fun ReceiverSetupView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Detected Phones Nearby",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_329),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
                     )
 
                     Text(
-                        text = "Scanning UDP...",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_330),
                         fontSize = 11.sp,
                         color = AutoSkySecondary
                     )
@@ -411,19 +411,19 @@ private fun ReceiverSetupView(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.PhoneAndroid,
-                                contentDescription = "Waiting",
+                                contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_331),
                                 tint = AutoTextMuted,
                                 modifier = Modifier.size(28.dp)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Waiting for phone beacon...",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_332),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = AutoTextSecondary
                             )
                             Text(
-                                text = "Make sure 'Start Screen Mirror' is active on your phone",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_333),
                                 fontSize = 10.sp,
                                 color = AutoTextMuted
                             )
@@ -449,7 +449,7 @@ private fun ReceiverSetupView(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
                                         imageVector = Icons.Default.PhoneAndroid,
-                                        contentDescription = "Device",
+                                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_334),
                                         tint = AutoCyanPrimary,
                                         modifier = Modifier.size(24.dp)
                                     )
@@ -479,7 +479,7 @@ private fun ReceiverSetupView(
                                     modifier = Modifier.height(38.dp)
                                 ) {
                                     Text(
-                                        text = "CONNECT",
+                                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_336),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -500,7 +500,7 @@ private fun ReceiverSetupView(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Manual Connection",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_337),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = AutoTextPrimary
@@ -515,7 +515,7 @@ private fun ReceiverSetupView(
                     OutlinedTextField(
                         value = manualIpInput,
                         onValueChange = onManualIpChange,
-                        placeholder = { Text("e.g. 192.168.43.1", color = AutoTextMuted, fontSize = 13.sp) },
+                        placeholder = { Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_338), color = AutoTextMuted, fontSize = 13.sp) },
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
                             imeAction = ImeAction.Done
@@ -548,7 +548,7 @@ private fun ReceiverSetupView(
                             .height(54.dp)
                     ) {
                         Text(
-                            text = "CONNECT",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_336),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -684,7 +684,7 @@ fun LiveMirrorViewport(
                     CircularProgressIndicator(color = AutoCyanPrimary)
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Connected! Receiving phone screen...",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_346),
                         color = AutoCyanPrimary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
@@ -765,13 +765,13 @@ fun LiveMirrorViewport(
                 ) {
                     Icon(
                         imageVector = Icons.Default.FullscreenExit,
-                        contentDescription = "Exit Fullscreen",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_350),
                         tint = AutoCyanPrimary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Exit Fullscreen",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_350),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoCyanPrimary
@@ -801,21 +801,21 @@ fun LiveMirrorViewport(
                 ) {
                     // In-Car Reverse Touch Navigation Keys
                     HudActionButton(
-                        label = "Back",
+                        label = com.example.i18n.CnStrings.get(com.example.R.string.cn_352),
                         icon = Icons.AutoMirrored.Filled.ArrowBack,
                         color = Color(0xFFEF4444),
                         onClick = { onSendKey("back") }
                     )
 
                     HudActionButton(
-                        label = "Home",
+                        label = com.example.i18n.CnStrings.get(com.example.R.string.cn_354),
                         icon = Icons.Default.Home,
                         color = AutoCyanPrimary,
                         onClick = { onSendKey("home") }
                     )
 
                     HudActionButton(
-                        label = "Apps",
+                        label = com.example.i18n.CnStrings.get(com.example.R.string.cn_356),
                         icon = Icons.Default.Menu,
                         color = AutoSkySecondary,
                         onClick = { onSendKey("recents") }
@@ -823,7 +823,7 @@ fun LiveMirrorViewport(
 
                     // Fullscreen toggle button
                     HudActionButton(
-                        label = if (isFullscreen) "Exit Full" else "Fullscreen",
+                        label = if (isFullscreen) com.example.i18n.CnStrings.get(com.example.R.string.cn_358) else com.example.i18n.CnStrings.get(com.example.R.string.cn_359),
                         icon = if (isFullscreen) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                         color = AutoGreenOk,
                         onClick = onToggleFullscreen
@@ -847,7 +847,7 @@ fun LiveMirrorViewport(
 
                     // HUD toggle
                     HudActionButton(
-                        label = if (showHud) "Stats" else "Stats Off",
+                        label = if (showHud) com.example.i18n.CnStrings.get(com.example.R.string.cn_361) else com.example.i18n.CnStrings.get(com.example.R.string.cn_362),
                         icon = if (showHud) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                         color = AutoAmber,
                         onClick = onToggleHud
@@ -855,7 +855,7 @@ fun LiveMirrorViewport(
 
                     // Disconnect
                     HudActionButton(
-                        label = "Exit",
+                        label = com.example.i18n.CnStrings.get(com.example.R.string.cn_363),
                         icon = Icons.Default.Close,
                         color = AutoRedAlert,
                         onClick = onDisconnect
@@ -875,7 +875,7 @@ fun LiveMirrorViewport(
         ) {
             Icon(
                 imageVector = Icons.Default.Tune,
-                contentDescription = "Controls Menu",
+                contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_364),
                 tint = if (controlsVisible) AutoCyanPrimary else AutoTextMuted,
                 modifier = Modifier.size(20.dp)
             )
