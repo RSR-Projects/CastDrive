@@ -38,6 +38,16 @@
 
 ## Windows 启动问题与使用说明
 
+**完整中英文说明（中文在前，英文为已提交原作者的 Issue 正文）**：[Windows EXE 启动问题报告](docs/WINDOWS_STARTUP_ZH_EN.md)。
+
+- [向原作者汇报的 Issue #1](https://github.com/RSR-Projects/CastDrive/issues/1)
+- [向原作者提交的源码 PR #2](https://github.com/RSR-Projects/CastDrive/pull/2)
+- [下载包含 DLL 与 .NET 运行时的完整中文便携包](https://github.com/pig8jchai/CastDrive/releases/download/v2.0.0-CN.2/CastDrive-Windows-x64-zh-CN.zip)
+
+**中文摘要**：官方 EXE 在本机出现 WPF DLL 加载异常；本机已有 .NET 桌面运行时，根因尚未完全隔离。重建的自包含目录版已可启动。便携包需完整解压，不能只复制 EXE。
+
+**English summary**: The official EXE failed on the maintainer’s Windows 11 PC with a WPF DLL-loading exception despite an installed .NET desktop runtime. A rebuilt self-contained directory deployment starts successfully. Keep the complete portable directory; copying its EXE alone omits required dependencies. The linked bilingual report reproduces the exact English issue submitted upstream.
+
 官方 v2.0.0 EXE 曾在维护者电脑上无界面退出，Windows 日志显示 WPF 创建窗口时发生 `DllNotFoundException`。本地通过更新构建工具并采用自包含目录发布，已成功打开窗口。
 
 该方案同时改变了运行时版本和打包形式，因此目前不能断言具体缺失哪个 DLL，也不能断言所有 Windows 11 电脑都会遇到同一故障。
