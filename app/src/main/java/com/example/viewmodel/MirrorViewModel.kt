@@ -221,10 +221,10 @@ class MirrorViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 context.startActivity(browserIntent)
             } catch (e: Exception) {
-                Toast.makeText(context, "Could not open app", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_262), Toast.LENGTH_SHORT).show()
             }
         } else {
-            Toast.makeText(context, "App not installed on device", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_263), Toast.LENGTH_SHORT).show()
         }
     }
 
