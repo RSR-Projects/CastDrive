@@ -127,7 +127,7 @@ class StreamClient {
             } catch (e: Exception) {
                 if (isActive) {
                     Log.e(TAG, "Connection error: ${e.message}")
-                    _clientState.value = ClientState.Error(e.message ?: "Connection closed")
+                    _clientState.value = ClientState.Error(e.message ?: com.example.i18n.CnStrings.get(com.example.R.string.cn_120))
                 }
             } finally {
                 disconnectInternal()

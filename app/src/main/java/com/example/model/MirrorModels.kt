@@ -8,30 +8,35 @@ enum class AppRole {
     GUIDE      // Setup & troubleshooting guide
 }
 
-enum class ConnectionType(val title: String, val badge: String) {
-    USB_TETHERING("USB Tethering", "Fastest • Zero Latency"),
-    WIFI_HOTSPOT("Wi-Fi Hotspot", "Wireless • No Router"),
-    LOCAL_WIFI("Local Wi-Fi", "Home / Pocket Wi-Fi"),
-    UNKNOWN("Network", "Unknown")
+enum class ConnectionType(private val titleRes: Int, private val badgeRes: Int) {
+    USB_TETHERING(com.example.R.string.cn_21, com.example.R.string.cn_22),
+    WIFI_HOTSPOT(com.example.R.string.cn_23, com.example.R.string.cn_24),
+    LOCAL_WIFI(com.example.R.string.cn_25, com.example.R.string.cn_26),
+    UNKNOWN(com.example.R.string.cn_27, com.example.R.string.cn_28);
+    val title: String get() = com.example.i18n.CnStrings.get(titleRes)
+    val badge: String get() = com.example.i18n.CnStrings.get(badgeRes)
 }
 
 enum class QualityPreset(
-    val label: String,
-    val description: String,
+    private val labelRes: Int,
+    private val descriptionRes: Int,
     val targetWidth: Int,
     val targetHeight: Int,
     val frameRate: Int,
     val jpegQuality: Int
 ) {
-    ULTRA_FAST("Performance (Ultra Low Lag)", "540p @ 60fps - Best for older Android 7/8 stereos", 960, 540, 60, 65),
-    BALANCED("Balanced (Recommended)", "720p @ 30fps - Crisp maps & smooth playback", 1280, 720, 30, 75),
-    HIGH_RES("High Definition", "1080p @ 30fps - For powerful stereos (PX6/Snapdragon)", 1920, 1080, 30, 85)
+    ULTRA_FAST(com.example.R.string.cn_29, com.example.R.string.cn_30, 960, 540, 60, 65),
+    BALANCED(com.example.R.string.cn_31, com.example.R.string.cn_32, 1280, 720, 30, 75),
+    HIGH_RES(com.example.R.string.cn_33, com.example.R.string.cn_34, 1920, 1080, 30, 85);
+    val label: String get() = com.example.i18n.CnStrings.get(labelRes)
+    val description: String get() = com.example.i18n.CnStrings.get(descriptionRes)
 }
 
-enum class ScaleMode(val label: String) {
-    FIT("Fit (Maintain Aspect)"),
-    FILL("Fill (Full Stereo Screen)"),
-    ORIGINAL("Original 1:1")
+enum class ScaleMode(private val labelRes: Int) {
+    FIT(com.example.R.string.cn_35),
+    FILL(com.example.R.string.cn_36),
+    ORIGINAL(com.example.R.string.cn_37);
+    val label: String get() = com.example.i18n.CnStrings.get(labelRes)
 }
 
 data class StreamStats(

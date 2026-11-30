@@ -88,7 +88,7 @@ class StreamServer {
         isServerListening = true
 
         // Prepare initial placeholder JPEG
-        latestJpegBytes = getPlaceholderJpeg("CastDrive Ready - Start Mirroring on Phone")
+        latestJpegBytes = getPlaceholderJpeg(com.example.i18n.CnStrings.get(com.example.R.string.cn_129))
 
         // 1. Start TCP Stream Server (Port 8088) for CastDrive Receiver App
         tcpJob = scope.launch(Dispatchers.IO) {
@@ -210,7 +210,7 @@ class StreamServer {
             while (isActive && isServerListening) {
                 delay(2000)
                 if (!isStreamingFrames && httpMjpegClients.isNotEmpty()) {
-                    val placeholder = getPlaceholderJpeg("CastDrive Ready - Tap START to Stream")
+                    val placeholder = getPlaceholderJpeg(com.example.i18n.CnStrings.get(com.example.R.string.cn_132))
                     broadcastToMjpegClients(placeholder)
                 }
             }
@@ -220,7 +220,7 @@ class StreamServer {
     fun setStreamingActive(active: Boolean) {
         isStreamingFrames = active
         if (!active) {
-            latestJpegBytes = getPlaceholderJpeg("Mirroring Paused - Tap START on Phone")
+            latestJpegBytes = getPlaceholderJpeg(com.example.i18n.CnStrings.get(com.example.R.string.cn_133))
             val frame = latestJpegBytes ?: return
             broadcastToMjpegClients(frame)
         }
@@ -552,7 +552,7 @@ class StreamServer {
         return header
     }
 
-    private fun getPlaceholderJpeg(message: String = "CastDrive Server Ready"): ByteArray {
+    private fun getPlaceholderJpeg(message: String = com.example.i18n.CnStrings.get(com.example.R.string.cn_198)): ByteArray {
         val bmp = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
         canvas.drawColor(Color.rgb(15, 23, 42)) // Modern dark navy
@@ -697,6 +697,20 @@ class StreamServer {
   </div>
 </div>
 <script>
+  // Presentation-only localization; network and media behavior remain upstream.
+  var zhCN = /^zh(?:-(?:CN|SG|Hans)(?:-|$)|$)/i.test(navigator.language || 'en');
+  var uiText = {"CastDrive Car Stereo Stream": "CastDrive 车机投屏", "Connecting...": "正在连接…", "Car Screen Mirror": "车机投屏", "◀ Back": "◀ 返回", "● Home": "● 主页", "▢ Recents": "▢ 最近任务", "🔊 Play Audio (No BT)": "🔊 播放音频（无需蓝牙）", "Aspect: Fit": "比例：适应", "⛶ Fullscreen": "⛶ 全屏", "🔄 Rotate": "🔄 旋转", "Mode: Auto": "模式：自动", "⚡ Refresh": "⚡ 刷新", "🔊 Audio Live": "🔊 音频播放中", "🔇 Unmute Audio": "🔇 取消静音", "Aspect: Fill": "比例：填满", "Mode: Canvas": "模式：Canvas", "Mode: MJPEG": "模式：MJPEG", "Live": "实时", "🟡 Server Online - Waiting for Phone...": "🟡 服务在线，等待手机…", "🟢 Connected": "🟢 已连接", "🔴 Reconnecting...": "🔴 正在重连…", "🔴 Phone Disconnected": "🔴 手机已断开"};
+  function t(s) { return zhCN && uiText[s] ? uiText[s] : s; }
+  document.documentElement.lang = zhCN ? 'zh-CN' : 'en';
+  if (zhCN) {
+    document.title = t(document.title);
+    var labels = document.querySelectorAll('button, .badge');
+    for (var labelIndex = 0; labelIndex < labels.length; labelIndex++) {
+      labels[labelIndex].textContent = t(labels[labelIndex].textContent);
+    }
+    document.getElementById('videoStream').alt = t(document.getElementById('videoStream').alt);
+  }
+
   var isCover = false;
   var rotation = 0;
   var streamMode = 'mjpeg';
@@ -764,7 +778,7 @@ class StreamServer {
       audioEl.src = '/audio?t=' + Date.now();
       audioEl.play().then(function() {
         isAudioPlaying = true;
-        btnAudio.innerText = '🔊 Audio Live';
+        btnAudio.innerText = t('🔊 Audio Live');
         btnAudio.style.background = '#059669';
         btnAudio.style.borderColor = '#10B981';
         btnAudio.style.color = '#FFFFFF';
@@ -778,7 +792,7 @@ class StreamServer {
       audioEl.removeAttribute('src');
       audioEl.load();
       isAudioPlaying = false;
-      btnAudio.innerText = '🔇 Unmute Audio';
+      btnAudio.innerText = t('🔇 Unmute Audio');
       btnAudio.style.background = 'rgba(14, 165, 233, 0.2)';
       btnAudio.style.borderColor = '#38BDF8';
       btnAudio.style.color = '#38BDF8';
@@ -790,7 +804,7 @@ class StreamServer {
     var mode = isCover ? 'cover' : 'contain';
     img.style.objectFit = mode;
     canvas.style.objectFit = mode;
-    document.getElementById('btnFit').innerText = isCover ? 'Aspect: Fill' : 'Aspect: Fit';
+    document.getElementById('btnFit').innerText = isCover ? t('Aspect: Fill') : t('Aspect: Fit');
   }
 
   function toggleFullscreen() {
@@ -821,10 +835,10 @@ class StreamServer {
   function toggleMode() {
     if (streamMode === 'mjpeg') {
       switchToCanvasPolling();
-      document.getElementById('btnMode').innerText = 'Mode: Canvas';
+      document.getElementById('btnMode').innerText = t('Mode: Canvas');
     } else {
       switchToMjpeg();
-      document.getElementById('btnMode').innerText = 'Mode: MJPEG';
+      document.getElementById('btnMode').innerText = t('Mode: MJPEG');
     }
   }
 
@@ -896,23 +910,23 @@ class StreamServer {
             try {
               var data = JSON.parse(xhr.responseText);
               if (data.streaming) {
-                statusBadge.innerText = '🟢 ' + (data.fps > 0 ? data.fps + ' FPS' : 'Live') + ' (' + data.resolution + ')';
+                statusBadge.innerText = '🟢 ' + (data.fps > 0 ? data.fps + ' FPS' : t('Live')) + ' (' + data.resolution + ')';
                 statusBadge.style.color = '#34D399';
               } else {
-                statusBadge.innerText = '🟡 Server Online - Waiting for Phone...';
+                statusBadge.innerText = t('🟡 Server Online - Waiting for Phone...');
                 statusBadge.style.color = '#FBBF24';
               }
             } catch (parseErr) {
-              statusBadge.innerText = '🟢 Connected';
+              statusBadge.innerText = t('🟢 Connected');
             }
           } else {
-            statusBadge.innerText = '🔴 Reconnecting...';
+            statusBadge.innerText = t('🔴 Reconnecting...');
             statusBadge.style.color = '#F87171';
           }
         }
       };
       xhr.onerror = function() {
-        statusBadge.innerText = '🔴 Phone Disconnected';
+        statusBadge.innerText = t('🔴 Phone Disconnected');
         statusBadge.style.color = '#F87171';
       };
       xhr.send();

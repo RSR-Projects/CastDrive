@@ -84,9 +84,9 @@ class AutoMirrorMediaBrowserService : MediaBrowserService() {
         if (parentId == ROOT_ID) {
             val description = MediaDescription.Builder()
                 .setMediaId(MEDIA_ID_MIRROR)
-                .setTitle("CastDrive Live Stream")
-                .setSubtitle("Phone Screen & Audio Mirror")
-                .setDescription("Wireless & USB screen casting")
+                .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_96))
+                .setSubtitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_97))
+                .setDescription(com.example.i18n.CnStrings.get(com.example.R.string.cn_98))
                 .build()
 
             mediaItems.add(

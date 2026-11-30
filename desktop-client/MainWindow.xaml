@@ -4,9 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="CastDrive - Automotive Screen Mirroring &amp; Second Display" Height="880" Width="1200"
+        Title="CastDrive - 手机投屏与第二屏幕" Height="880" Width="1200"
         MinHeight="600" MinWidth="850"
         WindowStartupLocation="CenterScreen"
+        Icon="Assets/CastDrive.ico"
         Background="#080D1A"
         KeyDown="Window_KeyDown">
 
@@ -140,10 +141,10 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="CastDrive" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,8,0" />
                             <Border Background="#2600F5D4" CornerRadius="4" Padding="6,2">
-                                <TextBlock Text="LOW LATENCY" FontSize="9" FontWeight="ExtraBold" Foreground="{StaticResource AutoCyanPrimary}" />
+                                <TextBlock Text="低延迟" FontSize="9" FontWeight="ExtraBold" Foreground="{StaticResource AutoCyanPrimary}" />
                             </Border>
                         </StackPanel>
-                        <TextBlock x:Name="TxtHeaderNetwork" Text="📶 Local Network Active" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
+                        <TextBlock x:Name="TxtHeaderNetwork" Text="📶 本地网络已连接" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
                     </StackPanel>
                 </StackPanel>
 
@@ -153,11 +154,11 @@
                     <Border Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="12,5" Margin="0,0,10,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse x:Name="DotStatus" Width="8" Height="8" Fill="{StaticResource AutoGreenOk}" Margin="0,0,8,0" />
-                            <TextBlock x:Name="TxtStatusBadge" Text="Ready" FontSize="12" Foreground="{StaticResource AutoCyanPrimary}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TxtStatusBadge" Text="就绪" FontSize="12" Foreground="{StaticResource AutoCyanPrimary}" FontWeight="SemiBold" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
 
-                    <Button x:Name="BtnRefreshNet" Content="⟳ Refresh" Style="{StaticResource CockpitBtn}" Padding="10,6" Click="BtnRefreshNet_Click" ToolTip="Refresh Displays &amp; Network" />
+                    <Button x:Name="BtnRefreshNet" Content="⟳ 刷新" Style="{StaticResource CockpitBtn}" Padding="10,6" Click="BtnRefreshNet_Click" ToolTip="刷新显示器与网络" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -169,32 +170,32 @@
                     <!-- Tab 1: Receiver Mode -->
                     <Border x:Name="TabBorderReceiver" CornerRadius="10" Background="#2600F5D4" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" Cursor="Hand" MouseDown="TabReceiver_Click" Padding="8,8">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="📱 Cast Phone" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" />
-                            <TextBlock Text="Receive Android Screen" FontSize="10" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
+                            <TextBlock Text="📱 手机投屏" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" />
+                            <TextBlock Text="接收安卓手机画面" FontSize="10" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Border>
 
                     <!-- Tab 2: PC Display Server (Spacedesk Mode) -->
                     <Border x:Name="TabBorderPcDisplay" CornerRadius="10" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Cursor="Hand" MouseDown="TabPcDisplay_Click" Padding="8,8">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="🖥️ PC Display" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
-                            <TextBlock Text="Second Screen (spacedesk)" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
+                            <TextBlock Text="🖥️ 电脑投屏" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
+                            <TextBlock Text="手机作为第二屏幕" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Border>
 
                     <!-- Tab 3: Browser Receiver Guide -->
                     <Border x:Name="TabBorderBrowser" CornerRadius="10" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Cursor="Hand" MouseDown="TabBrowser_Click" Padding="8,8">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="🌐 Browser" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
-                            <TextBlock Text="Zero-Install Stream" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
+                            <TextBlock Text="🌐 浏览器" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
+                            <TextBlock Text="免安装观看" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Border>
 
                     <!-- Tab 4: Setup Guide -->
                     <Border x:Name="TabBorderGuide" CornerRadius="10" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Cursor="Hand" MouseDown="TabGuide_Click" Padding="8,8">
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="❓ Setup Guide" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
-                            <TextBlock Text="How-To &amp; Spacedesk" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
+                            <TextBlock Text="❓ 使用指南" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AutoTextSecondary}" HorizontalAlignment="Center" />
+                            <TextBlock Text="投屏与扩展屏设置" FontSize="10" Foreground="{StaticResource AutoTextMuted}" HorizontalAlignment="Center" />
                         </StackPanel>
                     </Border>
                 </UniformGrid>
@@ -218,22 +219,22 @@
                     <DockPanel LastChildFill="True">
                         <!-- Right Controls -->
                         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                            <CheckBox x:Name="ChkAudio" Content="🔊 Audio" IsChecked="True" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0" Checked="ChkAudio_Changed" Unchecked="ChkAudio_Changed" />
-                            <Button x:Name="BtnAspect" Content="Fit / Fill" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnAspect_Click" />
-                            <Button x:Name="BtnRotate" Content="↻ Rotate" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnRotate_Click" />
-                            <Button x:Name="BtnFullscreen" Content="⛶ Fullscreen" Style="{StaticResource CockpitBtn}" Click="BtnFullscreen_Click" />
+                            <CheckBox x:Name="ChkAudio" Content="🔊 声音" IsChecked="True" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0" Checked="ChkAudio_Changed" Unchecked="ChkAudio_Changed" />
+                            <Button x:Name="BtnAspect" Content="适应 / 填充" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnAspect_Click" />
+                            <Button x:Name="BtnRotate" Content="↻ 旋转" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnRotate_Click" />
+                            <Button x:Name="BtnFullscreen" Content="⛶ 全屏" Style="{StaticResource CockpitBtn}" Click="BtnFullscreen_Click" />
                         </StackPanel>
 
                         <!-- Left IP Input -->
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="Phone IP:" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <TextBlock Text="手机 IP：" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
                             <TextBox x:Name="TxtIpAddress" Width="170" Height="34" FontSize="14" FontWeight="SemiBold"
                                      VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                      Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}"
                                      BorderBrush="{StaticResource AutoBorder}" BorderThickness="1"
                                      Margin="0,0,10,0" Text="192.168.1.100" />
-                            <Button x:Name="BtnConnect" Content="CONNECT" Style="{StaticResource PrimaryCyanBtn}" Height="34" Click="BtnConnect_Click" Margin="0,0,6,0" />
-                            <Button x:Name="BtnDisconnect" Content="DISCONNECT" Style="{StaticResource DangerRedBtn}" Height="34" Click="BtnDisconnect_Click" Visibility="Collapsed" />
+                            <Button x:Name="BtnConnect" Content="连接" Style="{StaticResource PrimaryCyanBtn}" Height="34" Click="BtnConnect_Click" Margin="0,0,6,0" />
+                            <Button x:Name="BtnDisconnect" Content="断开连接" Style="{StaticResource DangerRedBtn}" Height="34" Click="BtnDisconnect_Click" Visibility="Collapsed" />
                         </StackPanel>
                     </DockPanel>
                 </Border>
@@ -247,15 +248,15 @@
                                 <Border Width="72" Height="72" CornerRadius="36" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,16">
                                     <TextBlock Text="📲" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <TextBlock Text="Ready to Receive Phone Mirror" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
-                                <TextBlock Text="Connect your Android phone to display the screen with real-time reverse touch control and low-latency audio." FontSize="13" Foreground="{StaticResource AutoTextSecondary}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
+                                <TextBlock Text="等待接收手机投屏" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                                <TextBlock Text="连接安卓手机，即可显示手机画面，并使用实时反向控制与低延迟音频。" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
 
                                 <Border Background="{StaticResource AutoCarbon}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,0,16">
                                     <StackPanel>
-                                        <TextBlock Text="Quick Steps:" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,8" />
-                                        <TextBlock Text="1. Open CastDrive on your phone and tap 'START TRANSMITTER'." Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,4" />
-                                        <TextBlock Text="2. Ensure Phone &amp; PC are on the same Wi-Fi, Hotspot, or USB Cable." Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,4" />
-                                        <TextBlock Text="3. Click CONNECT above (Phone IP is automatically filled in!)." Foreground="{StaticResource AutoTextPrimary}" />
+                                        <TextBlock Text="快速开始：" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,8" />
+                                        <TextBlock TextWrapping="Wrap" Text="1. 在手机上打开 CastDrive，点击“开始发送”（START TRANSMITTER）。" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,4" />
+                                        <TextBlock Text="2. 手机和电脑需连接同一 Wi-Fi、热点或 USB 共享网络。" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,4" />
+                                        <TextBlock Text="3. 点击上方“连接”（发现手机后会自动填写 IP）。" Foreground="{StaticResource AutoTextPrimary}" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -286,10 +287,10 @@
                             Background="#D9080D1A" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="8" Padding="10,6"
                             Visibility="Collapsed">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Name="TxtFps" Text="FPS: 0" Foreground="{StaticResource AutoCyanPrimary}" FontWeight="Bold" FontSize="12" Margin="0,0,10,0" />
-                            <TextBlock x:Name="TxtBitrate" Text="Bitrate: 0 kbps" Foreground="{StaticResource AutoSkySecondary}" FontSize="12" Margin="0,0,10,0" />
-                            <TextBlock x:Name="TxtResolution" Text="Res: 0x0" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" Margin="0,0,10,0" />
-                            <TextBlock x:Name="TxtLatency" Text="Latency: ~0 ms" Foreground="{StaticResource AutoAmber}" FontSize="12" />
+                            <TextBlock x:Name="TxtFps" Text="帧率：0" Foreground="{StaticResource AutoCyanPrimary}" FontWeight="Bold" FontSize="12" Margin="0,0,10,0" />
+                            <TextBlock x:Name="TxtBitrate" Text="码率：0 kbps" Foreground="{StaticResource AutoSkySecondary}" FontSize="12" Margin="0,0,10,0" />
+                            <TextBlock x:Name="TxtResolution" Text="分辨率：0x0" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" Margin="0,0,10,0" />
+                            <TextBlock x:Name="TxtLatency" Text="延迟：约 0 ms" Foreground="{StaticResource AutoAmber}" FontSize="12" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -306,12 +307,12 @@
                             </Border>
                             <StackPanel VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="PC Second Display Server" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,10,0" />
+                                    <TextBlock Text="电脑第二屏幕服务" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,10,0" />
                                     <Border Background="#2600F5D4" CornerRadius="4" Padding="6,2">
-                                        <TextBlock Text="SPACEDESK / EXTENDED DESKTOP" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" />
+                                        <TextBlock Text="第二屏幕 / 扩展桌面" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" />
                                     </Border>
                                 </StackPanel>
-                                <TextBlock Text="Turns your phone or tablet into an independent secondary monitor with touchscreen feedback." FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,4,0,0" />
+                                <TextBlock Text="将手机或平板作为第二屏幕，并支持触摸反向控制。" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,4,0,0" />
                             </StackPanel>
                         </DockPanel>
                     </Border>
@@ -320,27 +321,27 @@
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,18">
                         <StackPanel>
                             <DockPanel LastChildFill="False" Margin="0,0,0,10">
-                                <TextBlock DockPanel.Dock="Left" Text="Windows Multi-Monitor Status" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" />
+                                <TextBlock DockPanel.Dock="Left" Text="Windows 多显示器状态" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" />
                                 <Border x:Name="BadgeMonitorsCount" DockPanel.Dock="Right" Background="#2600F5D4" CornerRadius="12" Padding="10,4">
-                                    <TextBlock x:Name="TxtMonitorsCount" Text="1 Physical Display Detected" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" />
+                                    <TextBlock x:Name="TxtMonitorsCount" Text="检测到 1 台物理显示器" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" />
                                 </Border>
                             </DockPanel>
 
                             <!-- Single Display Notice & Spacedesk IddCx Helper -->
                             <Border x:Name="NoticeSingleDisplay" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,0,14">
                                 <StackPanel>
-                                    <TextBlock Text="💡 How Windows Multi-Monitor &amp; Spacedesk work:" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
-                                    <TextBlock Text="Windows requires a second display output device to enable 'Extend Desktop' (Win + P). To use your phone as an independent extended screen, you have 3 easy options:" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" />
-                                    <TextBlock Text="1. ⚡ Microsoft IddCx Virtual Display Driver: The open-source driver (same technology as Spacedesk) creates a virtual 2nd monitor in Windows without any hardware!" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" Margin="0,0,0,4" />
-                                    <TextBlock Text="2. 📐 Virtual Split Workspace: Splits your wide screen so your phone displays the right half as an extra workspace!" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" Margin="0,0,0,4" />
-                                    <TextBlock Text="3. 🪟 App Window Projection: Stream a specific app (Browser, Code, Notes, Discord) exclusively to the phone!" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" />
+                                    <TextBlock Text="💡 如何使用 Windows 多显示器与扩展桌面：" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
+                                    <TextBlock Text="Windows 需要第二个显示输出设备才能启用“扩展桌面”（Win + P）。可按需要选择以下方式：" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                    <TextBlock TextWrapping="Wrap" Text="1. ⚡ IddCx 虚拟显示驱动：使用开源驱动在 Windows 中创建虚拟第二显示器，无需额外硬件。" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" Margin="0,0,0,4" />
+                                    <TextBlock Text="2. 📐 分屏工作区：将宽屏拆分，让手机显示其中一半画面。" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" Margin="0,0,0,4" />
+                                    <TextBlock Text="3. 🪟 应用窗口投屏：仅将指定应用窗口（浏览器、编辑器或笔记等）发送到手机。" Foreground="{StaticResource AutoTextPrimary}" FontSize="12" />
                                 </StackPanel>
                             </Border>
 
                             <StackPanel Orientation="Horizontal">
-                                <Button Content="⚡ Setup Microsoft IddCx Driver (Spacedesk Method)" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Margin="0,0,10,0" Click="BtnSetupIddCx_Click" ToolTip="Install or manage open-source Microsoft Indirect Display Driver (IddCx)" />
-                                <Button Content="⚙ Windows Display Settings" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Margin="0,0,10,0" Click="BtnDisplaySettings_Click" />
-                                <Button Content="⛶ Windows Extend (Win + P)" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Click="BtnWinP_Click" />
+                                <Button Content="⚡ 设置 IddCx 虚拟显示驱动" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Margin="0,0,10,0" Click="BtnSetupIddCx_Click" ToolTip="安装或管理开源间接显示驱动（IddCx）" />
+                                <Button Content="⚙ Windows 显示设置" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Margin="0,0,10,0" Click="BtnDisplaySettings_Click" />
+                                <Button Content="⛶ 扩展桌面（Win + P）" Style="{StaticResource CockpitBtn}" Height="38" Padding="14,0" Click="BtnWinP_Click" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
@@ -348,7 +349,7 @@
                     <!-- Transmission Target & Configuration Card -->
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,18">
                         <StackPanel>
-                            <TextBlock Text="Second Display Streaming Configuration" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,14" />
+                            <TextBlock Text="第二屏幕投屏设置" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,14" />
 
                             <Grid Margin="0,0,0,14">
                                 <Grid.ColumnDefinitions>
@@ -359,20 +360,20 @@
                                 <!-- Target Display / Workspace Mode -->
                                 <StackPanel Grid.Column="0" Margin="0,0,10,0">
                                     <DockPanel LastChildFill="True" Margin="0,0,0,6">
-                                        <Button x:Name="BtnRefreshMonitors" DockPanel.Dock="Right" Content="⟳ Refresh Monitors" Style="{StaticResource CockpitBtn}" Padding="8,2" FontSize="11" Click="BtnRefreshMonitors_Click" ToolTip="Detect newly connected or enabled monitors" />
-                                        <TextBlock Text="Screen / Workspace Target:" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" VerticalAlignment="Center" />
+                                        <Button x:Name="BtnRefreshMonitors" DockPanel.Dock="Right" Content="⟳ 刷新显示器" Style="{StaticResource CockpitBtn}" Padding="8,2" FontSize="11" Click="BtnRefreshMonitors_Click" ToolTip="检测新连接或启用的显示器" />
+                                        <TextBlock Text="显示器 / 工作区：" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" VerticalAlignment="Center" />
                                     </DockPanel>
-                                    <ComboBox x:Name="CmbTargetMode" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}" BorderBrush="{StaticResource AutoBorder}" SelectionChanged="CmbTargetMode_SelectionChanged" />
-                                    <TextBlock x:Name="TxtSelectedTargetInfo" Text="Streaming: Display 2 (Extended 2nd Monitor)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,6,0,0" />
+                                    <ComboBox x:Name="CmbTargetMode" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}" SelectionChanged="CmbTargetMode_SelectionChanged" />
+                                    <TextBlock x:Name="TxtSelectedTargetInfo" Text="投屏目标：显示器 2（扩展屏幕）" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,6,0,0" />
                                 </StackPanel>
 
                                 <!-- Framerate / Quality -->
                                 <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                    <TextBlock Text="Performance Preset:" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" Margin="0,0,0,6" />
-                                    <ComboBox x:Name="CmbQuality" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}" BorderBrush="{StaticResource AutoBorder}">
-                                        <ComboBoxItem Content="Ultra Fast (60 FPS - Native Uncropped DPI)" IsSelected="True" />
-                                        <ComboBoxItem Content="Balanced (30 FPS - Crisp &amp; Smooth)" />
-                                        <ComboBoxItem Content="High Resolution (Full Native Resolution)" />
+                                    <TextBlock Text="画质与性能：" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" Margin="0,0,0,6" />
+                                    <ComboBox x:Name="CmbQuality" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}">
+                                        <ComboBoxItem Content="极速（60 帧，原始尺寸）" IsSelected="True" />
+                                        <ComboBoxItem Content="均衡（30 帧，清晰流畅）" />
+                                        <ComboBoxItem Content="高清（完整原始分辨率）" />
                                     </ComboBox>
                                 </StackPanel>
                             </Grid>
@@ -380,15 +381,15 @@
                             <!-- Window selector (if App Window mode selected) -->
                             <StackPanel x:Name="PanelWindowSelector" Visibility="Collapsed" Margin="0,0,0,14">
                                 <DockPanel LastChildFill="True">
-                                    <Button DockPanel.Dock="Right" Content="⟳ Refresh Windows" Style="{StaticResource CockpitBtn}" Height="36" Margin="10,0,0,0" Click="BtnRefreshWindows_Click" />
-                                    <ComboBox x:Name="CmbWindowsList" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}" BorderBrush="{StaticResource AutoBorder}" />
+                                    <Button DockPanel.Dock="Right" Content="⟳ 刷新窗口" Style="{StaticResource CockpitBtn}" Height="36" Margin="10,0,0,0" Click="BtnRefreshWindows_Click" />
+                                    <ComboBox x:Name="CmbWindowsList" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}" />
                                 </DockPanel>
                             </StackPanel>
 
                             <!-- Server Action Button -->
                             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                <Button x:Name="BtnStartServer" Content="▶ START SECOND DISPLAY SERVER" Style="{StaticResource PrimaryCyanBtn}" Height="46" Padding="24,0" Click="BtnStartServer_Click" Margin="0,0,12,0" />
-                                <Button x:Name="BtnStopServer" Content="■ STOP SERVER" Style="{StaticResource DangerRedBtn}" Height="46" Padding="24,0" Click="BtnStopServer_Click" Visibility="Collapsed" Margin="0,0,12,0" />
+                                <Button x:Name="BtnStartServer" Content="▶ 启动第二屏幕服务" Style="{StaticResource PrimaryCyanBtn}" Height="46" Padding="24,0" Click="BtnStartServer_Click" Margin="0,0,12,0" />
+                                <Button x:Name="BtnStopServer" Content="■ 停止服务" Style="{StaticResource DangerRedBtn}" Height="46" Padding="24,0" Click="BtnStopServer_Click" Visibility="Collapsed" Margin="0,0,12,0" />
                             </StackPanel>
 
                             <!-- Active Server Info -->
@@ -396,8 +397,8 @@
                                 <DockPanel LastChildFill="True">
                                     <Ellipse Width="10" Height="10" Fill="{StaticResource AutoCyanPrimary}" Margin="0,0,10,0" VerticalAlignment="Center" />
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock x:Name="TxtServerStatus" Text="Server running on port 8088 | Broadcasting UDP beacon" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" FontSize="13" />
-                                        <TextBlock x:Name="TxtServerStats" Text="Streaming 0 FPS | 0 Clients Connected" FontSize="11" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
+                                        <TextBlock x:Name="TxtServerStatus" Text="服务端口：8088；正在广播发现信号" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" FontSize="13" />
+                                        <TextBlock x:Name="TxtServerStats" Text="帧率：0；已连接设备：0" FontSize="11" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
@@ -407,11 +408,11 @@
                     <!-- Instructions Card -->
                     <Border Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="20">
                         <StackPanel>
-                            <TextBlock Text="How to Use as an Extended Second Monitor" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,10" />
-                            <TextBlock Text="1. Click 'START SECOND DISPLAY SERVER' above." Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
-                            <TextBlock Text="2. On your Android phone, tap the 'PC Display' tab (next to Browser)." Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
-                            <TextBlock Text="3. Your PC will appear automatically in the list — tap CONNECT!" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
-                            <TextBlock Text="4. The full screen is captured at native resolution with zero cut-off sides, and phone touches control your mouse!" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" FontWeight="SemiBold" />
+                            <TextBlock Text="如何使用扩展屏幕" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,10" />
+                            <TextBlock Text="1. 点击上方“启动第二屏幕服务”。" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
+                            <TextBlock Text="2. 在安卓手机中打开“电脑投屏”（PC Display）选项卡。" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
+                            <TextBlock Text="3. 电脑将自动出现在列表中，点击连接。" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" Margin="0,0,0,6" />
+                            <TextBlock Text="4. 以原始分辨率显示完整画面；在手机上触摸即可控制电脑鼠标。" Foreground="{StaticResource AutoTextPrimary}" FontSize="13" FontWeight="SemiBold" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -422,17 +423,17 @@
                 <StackPanel MaxWidth="850" Margin="24">
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="24" Margin="0,0,0,18">
                         <StackPanel>
-                            <TextBlock Text="🌐 Zero-Install In-Browser Receiver" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,8" />
-                            <TextBlock Text="No desktop installation required. Any computer or tablet on the same network can view the stream via browser." FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,18" />
+                            <TextBlock Text="🌐 免安装浏览器接收端" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,8" />
+                            <TextBlock Text="同一网络中的电脑或平板可通过浏览器观看，无需安装桌面客户端。" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,18" />
 
                             <Border Background="{StaticResource AutoCarbon}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,16">
                                 <StackPanel>
-                                    <TextBlock Text="Local Web Address:" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,4" />
+                                    <TextBlock Text="本地网页地址：" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,4" />
                                     <TextBlock x:Name="TxtWebUrlPreview" Text="http://192.168.1.100:8080" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" />
                                 </StackPanel>
                             </Border>
 
-                            <Button Content="Open in Default Browser" Style="{StaticResource PrimaryCyanBtn}" Width="200" Height="40" HorizontalAlignment="Left" Click="BtnOpenBrowser_Click" />
+                            <Button Content="在默认浏览器中打开" Style="{StaticResource PrimaryCyanBtn}" Width="200" Height="40" HorizontalAlignment="Left" Click="BtnOpenBrowser_Click" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -443,16 +444,16 @@
                 <StackPanel MaxWidth="850" Margin="24">
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="24">
                         <StackPanel>
-                            <TextBlock Text="📖 CastDrive PC &amp; Android Setup Guide" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,14" />
+                            <TextBlock Text="📖 CastDrive 电脑与安卓使用指南" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,0,14" />
 
-                            <TextBlock Text="Mode A: Phone Screen Mirror to PC" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
-                            <TextBlock Text="• Start CastDrive on Android ➔ Tap START TRANSMITTER ➔ In CastDrive PC click CONNECT." FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,14" />
+                            <TextBlock Text="模式 A：手机投屏到电脑" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
+                            <TextBlock Text="• 在安卓手机打开 CastDrive ➔ 点击开始发送 ➔ 在电脑端点击“连接”。" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,14" />
 
-                            <TextBlock Text="Mode B: Phone as Second Display for PC (Spacedesk Style)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
-                            <TextBlock Text="• In CastDrive PC switch to 'PC Display' tab ➔ Click 'START SECOND DISPLAY SERVER'.&#x0a;• On Android tap the 'PC Display' tab ➔ Tap your PC to connect.&#x0a;• Full physical pixel resolution is captured without any cut-off edges!" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,14" />
+                            <TextBlock Text="模式 B：手机作为电脑第二屏幕" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
+                            <TextBlock TextWrapping="Wrap" Text="• 在电脑端切换到“电脑投屏”，点击“启动第二屏幕服务”。&#x0a;• 在安卓手机上打开“电脑投屏”，点击电脑名称连接。&#x0a;• 以完整物理分辨率显示画面，不裁切边缘。" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" Margin="0,0,0,14" />
 
-                            <TextBlock Text="Zero Latency with USB Tethering" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
-                            <TextBlock Text="• Plug your phone into PC with a USB cable and enable 'USB Tethering' in Android network settings. This establishes a high-speed direct local link with sub-20ms latency!" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" />
+                            <TextBlock Text="通过 USB 共享网络降低延迟" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,0,0,6" />
+                            <TextBlock TextWrapping="Wrap" Text="• 用 USB 线连接手机与电脑，在安卓网络设置中启用“USB 网络共享”。实际延迟取决于设备和连接状况。" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -463,15 +464,15 @@
         <Border Grid.Row="3" Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="0,1,0,0" Padding="16,8">
             <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="⌨ Shortcuts: " Foreground="{StaticResource AutoTextSecondary}" FontSize="12" FontWeight="SemiBold" />
-                    <TextBlock Text="Esc = Back | H = Home | R = Recents | F11 = Fullscreen" Foreground="{StaticResource AutoTextMuted}" FontSize="12" />
+                    <TextBlock Text="⌨ 快捷键：" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" FontWeight="SemiBold" />
+                    <TextBlock Text="Esc 返回 · H 主屏幕 · R 最近任务 · F11 全屏" Foreground="{StaticResource AutoTextMuted}" FontSize="12" />
                 </StackPanel>
 
                 <!-- Android System Nav Buttons -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource NavCtrlBtn}" Content="◁" Margin="0,0,8,0" Click="BtnBack_Click" ToolTip="Send Back (Esc)" />
-                    <Button Style="{StaticResource NavCtrlBtn}" Content="○" Margin="0,0,8,0" Click="BtnHome_Click" ToolTip="Send Home (H)" />
-                    <Button Style="{StaticResource NavCtrlBtn}" Content="▢" Click="BtnRecents_Click" ToolTip="Send Recents (R)" />
+                    <Button Style="{StaticResource NavCtrlBtn}" Content="◁" Margin="0,0,8,0" Click="BtnBack_Click" ToolTip="返回（Esc）" />
+                    <Button Style="{StaticResource NavCtrlBtn}" Content="○" Margin="0,0,8,0" Click="BtnHome_Click" ToolTip="主屏幕（H）" />
+                    <Button Style="{StaticResource NavCtrlBtn}" Content="▢" Click="BtnRecents_Click" ToolTip="最近任务（R）" />
                 </StackPanel>
             </DockPanel>
         </Border>

@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
         if (result.resultCode == Activity.RESULT_OK && result.data != null) {
             viewModel.startScreenMirroring(result.resultCode, result.data!!)
         } else {
-            Toast.makeText(this, "Screen capture permission denied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, com.example.i18n.CnStrings.get(com.example.R.string.cn_0), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
         if (mediaProjectionManager != null) {
             mediaProjectionLauncher.launch(mediaProjectionManager.createScreenCaptureIntent())
         } else {
-            Toast.makeText(this, "MediaProjection not supported on this device", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, com.example.i18n.CnStrings.get(com.example.R.string.cn_1), Toast.LENGTH_SHORT).show()
         }
     }
 }

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<issues format="6" by="lint 9.1.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.1.1)" variant="all" version="9.1.1">
+  <issue id="InvalidUsesTagAttribute" message="Expecting one of `media`, `notification`, `sms`, or `template` for the name attribute in uses tag" errorLine1="    &lt;uses name=&quot;navigation&quot; /&gt;" errorLine2="          ~~~~~~~~~~~~~~~~~">
+    <location file="src/main/res/xml/automotive_app_desc.xml" line="5" column="11" />
+  </issue>
+  <issue id="MissingIntentFilterForMediaSearch" message="Missing `intent-filter` for action `android.media.action.MEDIA_PLAY_FROM_SEARCH`." errorLine1="    &lt;application" errorLine2="    ^">
+    <location file="src/main/AndroidManifest.xml" line="23" column="5" />
+  </issue>
+  <issue id="MissingOnPlayFromSearch" message="This class does not override `onPlayFromSearch` from `MediaSession.Callback` The method should be overridden and implemented to support Voice search on Android Auto." errorLine1="            setCallback(object : MediaSession.Callback() {" errorLine2="                        ~~~~~~">
+    <location file="src/main/java/com/example/service/AutoMirrorMediaBrowserService.kt" line="28" column="25" />
+  </issue>
+</issues>

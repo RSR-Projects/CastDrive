@@ -25,3 +25,15 @@ bin-release-standalone/
 desktop-client/bin/
 desktop-client/obj/
 **/build/
+
+*.jks
+/dist/
+/signing/
+
+# Local build packages and private diagnostics
+/artifacts/
+/.publication/
+/audits/
+*.pfx
+*.keystore
+password.txt

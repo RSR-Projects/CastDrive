@@ -94,7 +94,7 @@ fun WebGuideScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Language,
-                            contentDescription = "Browser",
+                            contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_487),
                             tint = AutoCyanPrimary,
                             modifier = Modifier.size(26.dp)
                         )
@@ -102,13 +102,13 @@ fun WebGuideScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Zero-Install Web Mirroring",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_488),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary
                         )
                         Text(
-                            text = "No app needed on the car stereo! Just open any browser",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_489),
                             fontSize = 11.sp,
                             color = AutoCyanPrimary
                         )
@@ -118,7 +118,7 @@ fun WebGuideScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "If your Android 7 or 8 car stereo cannot install new apps or lacks Google Play, you can simply open Google Chrome or the stock Browser on your stereo and navigate to the address below:",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_490),
                     fontSize = 12.sp,
                     color = AutoTextSecondary,
                     lineHeight = 18.sp
@@ -142,7 +142,7 @@ fun WebGuideScreen(
                     ) {
                         Column {
                             Text(
-                                text = "OPEN THIS IN STEREO BROWSER:",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_491),
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AutoTextMuted
@@ -158,13 +158,13 @@ fun WebGuideScreen(
                         IconButton(
                             onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                clipboard.setPrimaryClip(ClipData.newPlainText("CastDrive Web", webUrl))
-                                Toast.makeText(context, "URL Copied", Toast.LENGTH_SHORT).show()
+                                clipboard.setPrimaryClip(ClipData.newPlainText(com.example.i18n.CnStrings.get(com.example.R.string.cn_492), webUrl))
+                                Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_493), Toast.LENGTH_SHORT).show()
                             }
                         ) {
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
-                                contentDescription = "Copy",
+                                contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_494),
                                 tint = AutoSkySecondary
                             )
                         }
@@ -174,7 +174,7 @@ fun WebGuideScreen(
                 if (!isMirroring) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "⚠️ Start screen mirror on 'Cast Phone' tab first before opening the URL.",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_495),
                         fontSize = 11.sp,
                         color = AutoAmber,
                         fontWeight = FontWeight.SemiBold
@@ -192,7 +192,7 @@ fun WebGuideScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "3 Easy Steps in Car",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_496),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = AutoTextPrimary
@@ -202,24 +202,24 @@ fun WebGuideScreen(
 
                 StepItem(
                     number = "1",
-                    title = "Connect Network",
-                    desc = "Turn on Wi-Fi Hotspot on your phone and connect your car stereo to it, or connect via USB Cable with USB Tethering."
+                    title = com.example.i18n.CnStrings.get(com.example.R.string.cn_497),
+                    desc = com.example.i18n.CnStrings.get(com.example.R.string.cn_498)
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 StepItem(
                     number = "2",
-                    title = "Start Mirroring on Phone",
-                    desc = "Go to the 'Cast Phone' tab in this app and tap START SCREEN MIRROR."
+                    title = com.example.i18n.CnStrings.get(com.example.R.string.cn_499),
+                    desc = com.example.i18n.CnStrings.get(com.example.R.string.cn_500)
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 StepItem(
                     number = "3",
-                    title = "Open Stereo Browser",
-                    desc = "On your Android 7/8 car head unit, open Chrome or the built-in Car Browser and type $webUrl. Tap 'Fullscreen' on the stereo screen!"
+                    title = com.example.i18n.CnStrings.get(com.example.R.string.cn_501),
+                    desc = com.example.i18n.CnStrings.get(com.example.R.string.cn_502, webUrl)
                 )
             }
         }
@@ -232,17 +232,17 @@ fun WebGuideScreen(
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = "Built-in Web Player Features:",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_503),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = AutoSkySecondary
                 )
                 Spacer(modifier = Modifier.height(6.dp))
-                FeatureBullet("True Fullscreen mode (hides stereo URL bar)")
-                FeatureBullet("Aspect ratio toggle (Fit / Full Screen Fill)")
-                FeatureBullet("Screen rotation 90° for horizontal car dashboards")
-                FeatureBullet("Auto Wake-Lock to keep car stereo screen illuminated")
-                FeatureBullet("Zero-install video streaming (audio & touch require Native Receiver mode)")
+                FeatureBullet(com.example.i18n.CnStrings.get(com.example.R.string.cn_504))
+                FeatureBullet(com.example.i18n.CnStrings.get(com.example.R.string.cn_505))
+                FeatureBullet(com.example.i18n.CnStrings.get(com.example.R.string.cn_506))
+                FeatureBullet(com.example.i18n.CnStrings.get(com.example.R.string.cn_507))
+                FeatureBullet(com.example.i18n.CnStrings.get(com.example.R.string.cn_508))
             }
         }
     }
