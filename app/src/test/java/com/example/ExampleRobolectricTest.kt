@@ -16,6 +16,6 @@ class ExampleRobolectricTest {
   fun `read app name from context`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
-    assertEquals("CastDrive", appName)
+    assertEquals("CastDrive 中文版", appName)
   }
 }
