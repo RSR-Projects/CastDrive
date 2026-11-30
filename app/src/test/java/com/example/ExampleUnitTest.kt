@@ -8,6 +8,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [24], qualifiers = "en", application = com.example.i18n.CastDriveApplication::class)
 class ExampleUnitTest {
   @Test
   fun testQualityPresets() {
