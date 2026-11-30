@@ -6,16 +6,15 @@
 
 本仓库是 **pig8jchai 维护的非官方副本**，用于整理简体中文支持和 Windows 启动兼容处理，不代表原作者或官方发行版。保留上游作者信息和 [MIT 许可证](LICENSE)；[原作者项目说明](README_UPSTREAM.md)保留供参考。
 
-## 仓库当前状态
+## 中文源码与下载
 
-已建立上游仓库副本，并添加本中文首页。本地已有安卓汉化与 Windows 汉化成果，但**尚未将这些本地改动上传到本仓库**；当前继承的源码仍为上游版本。后续会分开整理提交，避免将个人配置、签名密钥、密码和诊断原始日志上传。
+中文维护分支：[`release/zh-CN-2.0.0`](https://github.com/pig8jchai/CastDrive/tree/release/zh-CN-2.0.0)。安卓与 Windows 汉化源码均在该分支，主分支保留上游基线和中文导航。
 
-| 本地成果 | 状态 |
-| --- | --- |
-| 安卓简体中文 | 已有 2.0.0-CN.2 独立共存版 APK 和本地源码记录，待整理上传 |
-| Windows 简体中文 | 已编译便携版，已在维护者电脑上验证界面启动，待整理上传 |
-| Windows 官方 EXE 启动问题 | 已向上游提交 [问题 #1](https://github.com/RSR-Projects/CastDrive/issues/1)，含错误堆栈及已验证的重新打包方法 |
-| 本仓库下载发行版 | 尚未发布，请勿把上游英文源码误认为已汉化源码 |
+已编译的安卓 APK、Windows 完整便携 ZIP、源码 ZIP 与 SHA-256 校验清单见[发行页面](https://github.com/pig8jchai/CastDrive/releases)。请下载完整 Windows 便携包，不要仅复制 EXE。
+
+- 安卓：2.0.0-CN.2 独立共存版，包名 `com.aistudio.automirror.cxkmv.cn`，与官方签名不同，数据和权限独立；同机切换版本前请强行停止另一版，避免固定端口冲突。
+- Windows：简体中文界面与官方安卓图标，采用自包含目录发布。
+- 上游启动问题已提交[问题 #1](https://github.com/RSR-Projects/CastDrive/issues/1)。
 
 ## 维护者的使用范围
 
@@ -32,7 +31,7 @@
 ### 验证范围
 
 - Windows：本地重新构建的英文版、中文版便携包已验证能显示主窗口，中文版四个主要页面已检查。
-- 安卓：本地存在汉化源码、APK 及构建检查记录；本仓库尚未整理上传这些记录。
+- 安卓：中文资源与格式占位符静态检查通过；已核验发布 APK 签名。此前本地 JUnit 记录为 13 项通过，详细验证边界见本分支验证说明。
 - 手机与车机之间的实际视频、音频、反向触控、旋转、USB 共享和 Android Auto 等场景，当前文档不宣称已完成实机验收。
 
 ## Windows 启动问题与使用说明
@@ -47,7 +46,7 @@
 dotnet publish desktop-client/CastDrivePC.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishTrimmed=false -o CastDrive-Windows-x64-Portable
 ```
 
-运行或移动目录版时，必须保留整个输出文件夹，包括 EXE、DLL、运行时文件和子目录。只复制 EXE 会遗漏依赖。上述命令在当前仓库构建的是上游界面；中文源码上传后会更新相应构建说明。
+运行或移动目录版时，必须保留整个输出文件夹，包括 EXE、DLL、运行时文件和子目录。只复制 EXE 会遗漏依赖。请先切换到中文维护分支再运行上述命令。
 
 ## 后续维护安排
 
@@ -59,3 +58,4 @@ dotnet publish desktop-client/CastDrivePC.csproj -c Release -r win-x64 --self-co
 ## 维护方式说明
 
 本仓库由 **pig8jchai** 借助 **OpenAI Codex** 辅助维护，Codex 用于代码整理、翻译、构建排查和文档编写。维护方向与发布决定由维护者掌握；AI 辅助不等于所有设备和功能均已验证，实际测试范围以上述记录为准。本项目不隶属于 OpenAI，也不代表 OpenAI 对软件的认证或背书。
+
