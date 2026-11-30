@@ -453,8 +453,8 @@ namespace CastDrivePC
                 }
 
                 string label = isPrimary
-                    ? $"🖥️ Display {monitorIndex} (Primary - {w}x{h}) [{devName}]"
-                    : $"🖥️ Display {monitorIndex} (Extended 2nd Monitor - {w}x{h}) [{devName}] ⭐ RECOMMENDED";
+                    ? $"🖥️ 显示器 {monitorIndex}（主屏幕 - {w}x{h}）[{devName}]"
+                    : $"🖥️ 显示器 {monitorIndex}（扩展屏幕 - {w}x{h}）[{devName}] ⭐ 推荐";
 
                 var opt = new DisplayTargetOption
                 {
@@ -487,7 +487,7 @@ namespace CastDrivePC
                 var opt = new DisplayTargetOption
                 {
                     TargetType = StreamTargetType.FullDisplay,
-                    Title = $"🖥️ Primary Display ({primaryPhysicalW}x{primaryPhysicalH}) [Full Screen / No Crop]",
+                    Title = $"🖥️ 主显示器（{primaryPhysicalW}x{primaryPhysicalH}）[完整画面]",
                     DeviceName = @"\\.\DISPLAY1",
                     X = 0,
                     Y = 0,
@@ -508,7 +508,7 @@ namespace CastDrivePC
             var rightHalf = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.SplitRightHalf,
-                Title = $"📐 Virtual Split Workspace: Right Half ({halfW}x{baseScreen.Height}) [Side-by-Side]",
+                Title = $"📐 分屏工作区：右半屏（{halfW}x{baseScreen.Height}）",
                 DeviceName = baseScreen.DeviceName,
                 X = baseScreen.X + halfW,
                 Y = baseScreen.Y,
@@ -524,7 +524,7 @@ namespace CastDrivePC
             var leftHalf = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.SplitLeftHalf,
-                Title = $"📐 Virtual Split Workspace: Left Half ({halfW}x{baseScreen.Height}) [Side-by-Side]",
+                Title = $"📐 分屏工作区：左半屏（{halfW}x{baseScreen.Height}）",
                 DeviceName = baseScreen.DeviceName,
                 X = baseScreen.X,
                 Y = baseScreen.Y,
@@ -541,7 +541,7 @@ namespace CastDrivePC
             var appWindowOpt = new DisplayTargetOption
             {
                 TargetType = StreamTargetType.AppWindow,
-                Title = "🪟 Dedicated App Window Projection (Select specific app window below)",
+                Title = "🪟 应用窗口投屏（请在下方选择窗口）",
                 DeviceName = "",
                 X = 0,
                 Y = 0,
@@ -558,14 +558,14 @@ namespace CastDrivePC
             int physCount = rawMonitors.Count;
             if (physCount > 1)
             {
-                TxtMonitorsCount.Text = $"{physCount} Displays Detected (Extended 2nd Monitor Ready!)";
+                TxtMonitorsCount.Text = $"检测到 {physCount} 台显示器（扩展屏幕已就绪）";
                 BadgeMonitorsCount.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 0x10, 0xB9, 0x81));
                 TxtMonitorsCount.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
                 NoticeSingleDisplay.Visibility = Visibility.Collapsed;
             }
             else
             {
-                TxtMonitorsCount.Text = "1 Physical Display (Extended modes available below)";
+                TxtMonitorsCount.Text = "1 台物理显示器（可使用下方其他模式）";
                 BadgeMonitorsCount.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(0x33, 0xF5, 0x9E, 0x0B));
                 TxtMonitorsCount.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF5, 0x9E, 0x0B));
                 NoticeSingleDisplay.Visibility = Visibility.Visible;
@@ -608,12 +608,12 @@ namespace CastDrivePC
                 string desc = _selectedTarget.TargetType switch
                 {
                     StreamTargetType.FullDisplay => _selectedTarget.IsPrimary
-                        ? $"Streaming: Primary Display 1 ({_selectedTarget.Width}x{_selectedTarget.Height}) [Mirroring]"
-                        : $"Streaming: Extended 2nd Monitor ({_selectedTarget.Width}x{_selectedTarget.Height} - {_selectedTarget.DeviceName}) [True 2nd Display]",
-                    StreamTargetType.SplitRightHalf => $"Streaming: Virtual Split Workspace (Right Half - {_selectedTarget.Width}x{_selectedTarget.Height})",
-                    StreamTargetType.SplitLeftHalf => $"Streaming: Virtual Split Workspace (Left Half - {_selectedTarget.Width}x{_selectedTarget.Height})",
-                    StreamTargetType.AppWindow => "Streaming: Dedicated App Window",
-                    _ => $"Streaming: {_selectedTarget.Title}"
+                        ? $"投屏目标：主显示器（{_selectedTarget.Width}x{_selectedTarget.Height}）[镜像]"
+                        : $"投屏目标：扩展显示器（{_selectedTarget.Width}x{_selectedTarget.Height} - {_selectedTarget.DeviceName}）",
+                    StreamTargetType.SplitRightHalf => $"投屏目标：右半屏（{_selectedTarget.Width}x{_selectedTarget.Height}）",
+                    StreamTargetType.SplitLeftHalf => $"投屏目标：左半屏（{_selectedTarget.Width}x{_selectedTarget.Height}）",
+                    StreamTargetType.AppWindow => "投屏目标：应用窗口",
+                    _ => $"投屏目标：{_selectedTarget.Title}"
                 };
                 TxtSelectedTargetInfo.Text = desc;
             }
@@ -716,7 +716,7 @@ namespace CastDrivePC
         {
             string ip = GetLocalIpAddress();
             bool isUsb = ip.StartsWith("192.168.42.");
-            TxtHeaderNetwork.Text = isUsb ? $"⚡ USB Tethering Active ({ip})" : $"📶 Wi-Fi ({ip})";
+            TxtHeaderNetwork.Text = isUsb ? $"⚡ USB 网络共享（{ip}）" : $"📶 无线网络（{ip}）";
             TxtWebUrlPreview.Text = $"http://{ip}:{DEFAULT_HTTP_PORT}";
         }
 
@@ -803,7 +803,7 @@ namespace CastDrivePC
                                     if (_tcpClient == null || !_tcpClient.Connected)
                                     {
                                         TxtIpAddress.Text = ip;
-                                        TxtStatusBadge.Text = $"Detected: {senderName}";
+                                        TxtStatusBadge.Text = $"发现设备：{senderName}";
                                         DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
                                     }
                                 });
@@ -825,12 +825,12 @@ namespace CastDrivePC
             string ip = TxtIpAddress.Text.Trim();
             if (string.IsNullOrEmpty(ip))
             {
-                MessageBox.Show("Please enter your phone's IP address.", "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("请输入手机的 IP 地址。", "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             BtnConnect.IsEnabled = false;
-            BtnConnect.Content = "CONNECTING...";
+            BtnConnect.Content = "正在连接…";
 
             try
             {
@@ -847,13 +847,13 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Collapsed;
                 BtnDisconnect.Visibility = Visibility.Visible;
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
+                BtnConnect.Content = "连接";
 
                 PlaceholderPanel.Visibility = Visibility.Collapsed;
                 VideoContainer.Visibility = Visibility.Visible;
                 StatsBadge.Visibility = Visibility.Visible;
 
-                TxtStatusBadge.Text = $"Streaming {ip}";
+                TxtStatusBadge.Text = $"正在接收：{ip}";
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
 
                 _lastFpsTime = Stopwatch.GetTimestamp();
@@ -871,8 +871,8 @@ namespace CastDrivePC
             catch (Exception ex)
             {
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
-                MessageBox.Show($"Could not connect to {ip}:{DEFAULT_TCP_PORT}.\n\nEnsure:\n1. 'START TRANSMITTER' is active on your phone.\n2. PC & Phone are connected to same Wi-Fi or USB tether.\n\nError: {ex.Message}", "Connection Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                BtnConnect.Content = "连接";
+                MessageBox.Show($"无法连接到 {ip}:{DEFAULT_TCP_PORT}。\n\n请检查：\n1. 手机已开启发送端（START TRANSMITTER）。\n2. 电脑和手机处于同一 Wi-Fi 或 USB 共享网络。\n\n错误：{ex.Message}", "连接失败", MessageBoxButton.OK, MessageBoxImage.Error);
                 Disconnect();
             }
         }
@@ -896,14 +896,14 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Visible;
                 BtnDisconnect.Visibility = Visibility.Collapsed;
                 BtnConnect.IsEnabled = true;
-                BtnConnect.Content = "CONNECT";
+                BtnConnect.Content = "连接";
 
                 PlaceholderPanel.Visibility = Visibility.Visible;
                 VideoContainer.Visibility = Visibility.Collapsed;
                 StatsBadge.Visibility = Visibility.Collapsed;
                 ScreenImage.Source = null;
 
-                TxtStatusBadge.Text = "Ready";
+                TxtStatusBadge.Text = "就绪";
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
             });
         }
@@ -959,8 +959,8 @@ namespace CastDrivePC
                         _ = Dispatcher.InvokeAsync(() =>
                         {
                             ScreenImage.Source = bitmap;
-                            TxtResolution.Text = $"Res: {bitmap.PixelWidth}x{bitmap.PixelHeight}";
-                            TxtLatency.Text = $"Latency: ~{(int)Math.Max(5, latencyMs)} ms";
+                            TxtResolution.Text = $"分辨率：{bitmap.PixelWidth}x{bitmap.PixelHeight}";
+                            TxtLatency.Text = $"延迟：约 {(int)Math.Max(5, latencyMs)} ms";
                         }, System.Windows.Threading.DispatcherPriority.Render);
                     }
                     catch { }
@@ -997,8 +997,8 @@ namespace CastDrivePC
             int fps = (int)((currentFrames - _lastFrameCount) / elapsedSec);
             long kbps = (long)(((currentBytes - _lastByteCount) * 8) / (elapsedSec * 1000));
 
-            TxtFps.Text = $"FPS: {fps}";
-            TxtBitrate.Text = $"Bitrate: {kbps} kbps";
+            TxtFps.Text = $"帧率：{fps}";
+            TxtBitrate.Text = $"码率：{kbps} kbps";
 
             _lastFrameCount = currentFrames;
             _lastByteCount = currentBytes;
@@ -1223,14 +1223,14 @@ namespace CastDrivePC
         {
             _currentRotationAngle = (_currentRotationAngle + 90) % 360;
             ScreenRotateTransform.Angle = _currentRotationAngle;
-            BtnRotate.Content = $"↻ Rotate ({_currentRotationAngle}°)";
+            BtnRotate.Content = $"↻ 旋转（{_currentRotationAngle}°）";
         }
 
         private void BtnAspect_Click(object sender, RoutedEventArgs e)
         {
             _isFillMode = !_isFillMode;
             VideoViewbox.Stretch = _isFillMode ? System.Windows.Media.Stretch.Fill : System.Windows.Media.Stretch.Uniform;
-            BtnAspect.Content = _isFillMode ? "Aspect: Fill" : "Aspect: Fit";
+            BtnAspect.Content = _isFillMode ? "画面：填充" : "画面：适应";
         }
 
         private void BtnFullscreen_Click(object sender, RoutedEventArgs e) => ToggleFullscreen();
@@ -1244,13 +1244,13 @@ namespace CastDrivePC
                 _previousState = WindowState;
                 WindowStyle = WindowStyle.None;
                 WindowState = WindowState.Maximized;
-                BtnFullscreen.Content = "Exit Fullscreen";
+                BtnFullscreen.Content = "退出全屏";
             }
             else
             {
                 WindowStyle = _previousStyle;
                 WindowState = _previousState;
-                BtnFullscreen.Content = "⛶ Fullscreen";
+                BtnFullscreen.Content = "⛶ 全屏";
             }
         }
 
@@ -1290,8 +1290,8 @@ namespace CastDrivePC
                 BtnStartServer.Visibility = Visibility.Collapsed;
                 BtnStopServer.Visibility = Visibility.Visible;
                 ServerActiveBanner.Visibility = Visibility.Visible;
-                TxtServerStatus.Text = $"Second Display Server Running on {localIp}:{DEFAULT_TCP_PORT}";
-                TxtStatusBadge.Text = "Server Active";
+                TxtServerStatus.Text = $"第二屏幕服务运行于 {localIp}:{DEFAULT_TCP_PORT}";
+                TxtStatusBadge.Text = "服务已启动";
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
 
                 // 1. Accept TCP clients (Android CastDrive app)
@@ -1310,7 +1310,7 @@ namespace CastDrivePC
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to start PC Display Server: {ex.Message}", "Server Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"无法启动电脑投屏服务：{ex.Message}", "服务错误", MessageBoxButton.OK, MessageBoxImage.Error);
                 StopPcDisplayServer();
             }
         }
@@ -1344,7 +1344,7 @@ namespace CastDrivePC
                 BtnStartServer.Visibility = Visibility.Visible;
                 BtnStopServer.Visibility = Visibility.Collapsed;
                 ServerActiveBanner.Visibility = Visibility.Collapsed;
-                TxtStatusBadge.Text = "Ready";
+                TxtStatusBadge.Text = "就绪";
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
             });
         }
@@ -1693,7 +1693,7 @@ namespace CastDrivePC
                                         Dispatcher.Invoke(() =>
                                         {
                                             string shortTitle = target.Title.Split('[')[0].Trim();
-                                            TxtServerStats.Text = $"Streaming {captureW}x{captureH} ({shortTitle}) | Connected: {_serverClients.Count} phone(s)";
+                                            TxtServerStats.Text = $"正在发送 {captureW}x{captureH}（{shortTitle}）| 已连接手机：{_serverClients.Count}";
                                         });
                                     }
                                 }
@@ -1711,12 +1711,12 @@ namespace CastDrivePC
 
         private void BtnSetupIddCx_Click(object sender, RoutedEventArgs e)
         {
-            var msg = "To use your phone as a genuine extended secondary monitor (<kbd>Win</kbd> + <kbd>P</kbd> Extend):\n\n" +
-                      "1. Windows needs an Indirect Display Driver (IddCx) to create a virtual 2nd screen.\n" +
-                      "2. The recommended 100% open-source tool is Virtual-Display-Driver (by VirtualDrivers / MikeTheTech - MIT License).\n\n" +
-                      "Would you like to open the official open-source GitHub release page to download the 1-click installer?";
+            var msg = "将手机用作独立扩展屏幕（Win + P → 扩展）：\n\n" +
+                      "1. Windows 需要间接显示驱动（IddCx）来创建虚拟第二屏幕。\n" +
+                      "2. 可使用开源 Virtual-Display-Driver（VirtualDrivers / MikeTheTech，MIT 许可）。\n\n" +
+                      "是否打开该项目的 GitHub 官方发布页，查看并下载安装程序？";
 
-            var res = MessageBox.Show(msg, "Microsoft IddCx Virtual Display Driver", MessageBoxButton.YesNo, MessageBoxImage.Information);
+            var res = MessageBox.Show(msg, "IddCx 虚拟显示驱动", MessageBoxButton.YesNo, MessageBoxImage.Information);
             if (res == MessageBoxResult.Yes)
             {
                 try
