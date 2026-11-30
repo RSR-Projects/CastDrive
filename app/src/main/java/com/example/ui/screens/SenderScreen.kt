@@ -166,7 +166,7 @@ fun SenderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isMirroring) "TRANSMITTING LIVE" else "READY TO CAST",
+                            text = if (isMirroring) com.example.i18n.CnStrings.get(com.example.R.string.cn_367) else com.example.i18n.CnStrings.get(com.example.R.string.cn_368),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isMirroring) AutoGreenOk else AutoTextSecondary,
@@ -182,7 +182,7 @@ fun SenderScreen(
                             shape = RoundedCornerShape(6.dp)
                         ) {
                             Text(
-                                text = "${stats.clientCount} Stereo Connected",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_369, stats.clientCount),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = AutoCyanPrimary,
@@ -213,12 +213,12 @@ fun SenderScreen(
                 ) {
                     Icon(
                         imageVector = if (isMirroring) Icons.Default.Stop else Icons.Default.Cast,
-                        contentDescription = if (isMirroring) "Stop Mirroring" else "Start Mirroring",
+                        contentDescription = if (isMirroring) com.example.i18n.CnStrings.get(com.example.R.string.cn_371) else com.example.i18n.CnStrings.get(com.example.R.string.cn_372),
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = if (isMirroring) "STOP SCREEN MIRROR" else "START SCREEN MIRROR",
+                        text = if (isMirroring) com.example.i18n.CnStrings.get(com.example.R.string.cn_373) else com.example.i18n.CnStrings.get(com.example.R.string.cn_374),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
@@ -240,13 +240,13 @@ fun SenderScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Headphones,
-                                contentDescription = "Audio Active",
+                                contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_375),
                                 tint = AutoGreenOk,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Direct Audio Streaming Active (No Bluetooth needed)",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_376),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = AutoGreenOk
@@ -258,7 +258,7 @@ fun SenderScreen(
                 if (!isMirroring) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Projects phone screen to Android 7 & 8 Car Stereos with minimal lag",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_377),
                         fontSize = 11.sp,
                         color = AutoTextMuted
                     )
@@ -291,7 +291,7 @@ fun SenderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "USB Tethering (0ms Lag)",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_379),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary
@@ -304,7 +304,7 @@ fun SenderScreen(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = if (isUsbActive) "● CONNECTED" else "DISCONNECTED",
+                            text = if (isUsbActive) com.example.i18n.CnStrings.get(com.example.R.string.cn_380) else com.example.i18n.CnStrings.get(com.example.R.string.cn_381),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isUsbActive) AutoGreenOk else AutoTextSecondary,
@@ -315,7 +315,7 @@ fun SenderScreen(
 
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Plug USB cable to car stereo, then tap below to toggle ON 'USB Tethering' in Android Settings. No Wi-Fi required!",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_382),
                     fontSize = 11.sp,
                     color = AutoTextSecondary
                 )
@@ -325,7 +325,7 @@ fun SenderScreen(
                     onClick = {
                         val opened = TetheringHelper.openTetheringSettings(context)
                         if (!opened) {
-                            Toast.makeText(context, "Open Settings > Hotspot & Tethering > USB Tethering", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_383), Toast.LENGTH_LONG).show()
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -338,7 +338,7 @@ fun SenderScreen(
                 ) {
                     Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Open Android USB Tethering Settings", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_384), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -366,13 +366,13 @@ fun SenderScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.TouchApp,
-                            contentDescription = "Reverse Touch",
+                            contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_385),
                             tint = if (isTouchActive) AutoGreenOk else AutoCyanPrimary,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Reverse Touchscreen Control",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_386),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary,
@@ -388,7 +388,7 @@ fun SenderScreen(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = if (isTouchActive) "● ACTIVE" else "SETUP NEEDED",
+                            text = if (isTouchActive) com.example.i18n.CnStrings.get(com.example.R.string.cn_387) else com.example.i18n.CnStrings.get(com.example.R.string.cn_388),
                             fontSize = 9.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = if (isTouchActive) AutoGreenOk else AutoCyanPrimary,
@@ -403,9 +403,9 @@ fun SenderScreen(
 
                 Text(
                     text = if (isTouchActive) {
-                        "Touches, taps, drags, and back/home gestures from the native CastDrive Receiver app on your car stereo are directly injected into this phone in real-time."
+                        com.example.i18n.CnStrings.get(com.example.R.string.cn_389)
                     } else {
-                        "Control this phone directly from your car touchscreen without root. Enable CastDrive in Android Accessibility Settings to allow remote gestures."
+                        com.example.i18n.CnStrings.get(com.example.R.string.cn_390)
                     },
                     fontSize = 12.sp,
                     color = AutoTextSecondary
@@ -424,7 +424,7 @@ fun SenderScreen(
                     ) {
                         Icon(Icons.Default.TouchApp, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Enable Reverse Touch Service", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_391), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -444,7 +444,7 @@ fun SenderScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Car Stereo Connection URLs",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_392),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary,
@@ -460,7 +460,7 @@ fun SenderScreen(
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
-                            text = "● SERVER ONLINE",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_393),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoGreenOk,
@@ -473,7 +473,7 @@ fun SenderScreen(
 
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Enter in Car Stereo browser or CastDrive Receiver app:",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_394),
                     fontSize = 11.sp,
                     color = AutoTextSecondary
                 )
@@ -482,7 +482,7 @@ fun SenderScreen(
                 if (activeNetworks.size > 1) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Available Network Interfaces:",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_395),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AutoSkySecondary
@@ -519,12 +519,12 @@ fun SenderScreen(
 
                 // Browser address
                 UrlCopyRow(
-                    label = "Car Browser",
+                    label = com.example.i18n.CnStrings.get(com.example.R.string.cn_397),
                     badge = "HTTP :8080",
                     url = carWebUrl,
                     onCopy = {
                         copyToClipboard(context, carWebUrl)
-                        Toast.makeText(context, "Copied Browser URL", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_399), Toast.LENGTH_SHORT).show()
                     }
                 )
 
@@ -539,7 +539,7 @@ fun SenderScreen(
                             }
                             context.startActivity(intent)
                         } catch (e: Exception) {
-                            Toast.makeText(context, "Could not open browser: ${e.message}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_400, e.message), Toast.LENGTH_SHORT).show()
                         }
                     },
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = AutoCyanPrimary),
@@ -549,23 +549,23 @@ fun SenderScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Cast,
-                        contentDescription = "Test in Browser",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_401),
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Test Web Stream in Browser", fontSize = 12.sp)
+                    Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_402), fontSize = 12.sp)
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // App Receiver address
                 UrlCopyRow(
-                    label = "Car Stereo App",
+                    label = com.example.i18n.CnStrings.get(com.example.R.string.cn_403),
                     badge = "TCP :8088",
                     url = carAppUrl,
                     onCopy = {
                         copyToClipboard(context, carAppUrl)
-                        Toast.makeText(context, "Copied Car App address", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.example.i18n.CnStrings.get(com.example.R.string.cn_405), Toast.LENGTH_SHORT).show()
                     }
                 )
             }
@@ -581,7 +581,7 @@ fun SenderScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Live Stream Metrics",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_406),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoCyanPrimary
@@ -594,19 +594,19 @@ fun SenderScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         MetricBadge(
-                            label = "FPS",
+                            label = com.example.i18n.CnStrings.get(com.example.R.string.cn_407),
                             value = "${stats.fps} fps",
                             icon = Icons.Default.Speed,
                             color = AutoGreenOk
                         )
                         MetricBadge(
-                            label = "Bitrate",
+                            label = com.example.i18n.CnStrings.get(com.example.R.string.cn_409),
                             value = "${stats.bitrateKbps} kbps",
                             icon = Icons.Default.NetworkCheck,
                             color = AutoSkySecondary
                         )
                         MetricBadge(
-                            label = "Lag",
+                            label = com.example.i18n.CnStrings.get(com.example.R.string.cn_411),
                             value = "~${stats.latencyMs} ms",
                             icon = Icons.Default.Sensors,
                             color = AutoAmber
@@ -630,13 +630,13 @@ fun SenderScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Stream Quality Preset",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_413),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
                     )
                     Text(
-                        text = "Optimized for Android 7/8",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_414),
                         fontSize = 11.sp,
                         color = AutoCyanPrimary
                     )
@@ -709,13 +709,13 @@ fun SenderScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Quick Driving Apps",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_415),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = AutoTextPrimary
                 )
                 Text(
-                    text = "Launch navigation or media while mirroring",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_416),
                     fontSize = 11.sp,
                     color = AutoTextSecondary
                 )
@@ -727,7 +727,7 @@ fun SenderScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     QuickAppButton(
-                        title = "Maps",
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_417),
                         icon = Icons.Default.Navigation,
                         color = AutoCyanPrimary,
                         onClick = { onLaunchApp("com.google.android.apps.maps", "https://maps.google.com") },
@@ -751,7 +751,7 @@ fun SenderScreen(
                     )
 
                     QuickAppButton(
-                        title = "Phone",
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_424),
                         icon = Icons.Default.Call,
                         color = AutoAmber,
                         onClick = { onLaunchApp("com.google.android.dialer", null) },
@@ -793,7 +793,7 @@ fun SenderScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Android Auto Support",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_427),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AutoCyanPrimary
@@ -803,7 +803,7 @@ fun SenderScreen(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = "READY",
+                                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_428),
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = Color.Black,
@@ -813,7 +813,7 @@ fun SenderScreen(
                         }
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Direct vehicle display mirroring with hardware acceleration.",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_429),
                             fontSize = 11.sp,
                             color = AutoTextSecondary
                         )
@@ -841,7 +841,7 @@ fun SenderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Not showing on your car? Android Auto requires 'Unknown sources' enabled in its Developer settings for APK apps.",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_430),
                             fontSize = 11.sp,
                             color = AutoTextPrimary,
                             lineHeight = 15.sp,
@@ -872,7 +872,7 @@ fun SenderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Show on Car / Launcher Guide",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_431),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -898,7 +898,7 @@ fun SenderScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Open Android Auto Settings",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_432),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -921,20 +921,20 @@ fun SenderScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Headphones,
-                    contentDescription = "Audio note",
+                    contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_433),
                     tint = AutoSkySecondary,
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Audio Streaming for Car Speakers",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_434),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
                     )
                     Text(
-                        text = "Direct internal audio streaming is built-in. Music, navigation voices, and media audio stream synchronously with video directly to your car stereo receiver or browser.",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_435),
                         fontSize = 11.sp,
                         color = AutoTextSecondary
                     )
@@ -956,7 +956,7 @@ fun SenderScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Show on Android Auto",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_436),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
@@ -969,7 +969,7 @@ fun SenderScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Why Android Auto hides sideloaded apps & How to show it:",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_437),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoCyanPrimary
@@ -977,32 +977,32 @@ fun SenderScreen(
 
                     SetupStepRow(
                         step = "!",
-                        title = "Why it's hidden (Google's Installer Check)",
-                        description = "Google updated Android Auto so that sideloaded APKs are hidden from the launcher unless installed with the Play Store source (com.android.vending), even if 'Unknown sources' is turned on."
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_438),
+                        description = com.example.i18n.CnStrings.get(com.example.R.string.cn_439)
                     )
 
                     SetupStepRow(
                         step = "1",
-                        title = "Solution 1: KingInstaller (Easiest / No PC)",
-                        description = "Download KingInstaller (free open-source tool), open it, select CastDrive.apk, and tap 'Install as KingInstaller'. This spoofs the installer to Google Play Store and CastDrive will immediately appear!"
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_440),
+                        description = com.example.i18n.CnStrings.get(com.example.R.string.cn_441)
                     )
 
                     SetupStepRow(
                         step = "2",
-                        title = "Solution 2: 1-Line ADB Command",
-                        description = "From a PC/Mac/Bugjaeger run: adb install -r -i com.android.vending CastDrive.apk. The '-i' parameter tells Android it was installed by Google Play."
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_442),
+                        description = com.example.i18n.CnStrings.get(com.example.R.string.cn_443)
                     )
 
                     SetupStepRow(
                         step = "3",
-                        title = "Solution 3: Zero-Install In-Car Browser",
-                        description = "Tap 'Start Mirroring' on this phone, connect car stereo to phone USB/Hotspot, and open http://192.168.42.129:8080 in your car's web browser for instant video streaming without installing an app!"
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_444),
+                        description = com.example.i18n.CnStrings.get(com.example.R.string.cn_445)
                     )
 
                     SetupStepRow(
                         step = "4",
-                        title = "Developer Settings & Unknown Sources",
-                        description = "In AA Settings -> tap 'Version' 10 times -> 3 dots (⋮) -> Developer settings -> check 'Unknown sources' & verify in 'Customize launcher'."
+                        title = com.example.i18n.CnStrings.get(com.example.R.string.cn_446),
+                        description = com.example.i18n.CnStrings.get(com.example.R.string.cn_447)
                     )
                 }
             },
@@ -1026,7 +1026,7 @@ fun SenderScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Open AA Settings", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                        Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_448), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                     }
 
                     OutlinedButton(
@@ -1038,13 +1038,13 @@ fun SenderScreen(
                         ),
                         border = androidx.compose.foundation.BorderStroke(1.dp, AutoCyanPrimary.copy(alpha = 0.6f))
                     ) {
-                        Text("Reset AA Cache", fontSize = 12.sp, maxLines = 1, softWrap = false)
+                        Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_449), fontSize = 12.sp, maxLines = 1, softWrap = false)
                     }
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showAndroidAutoHelp = false }) {
-                    Text("Close", color = AutoTextSecondary)
+                    Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_450), color = AutoTextSecondary)
                 }
             },
             containerColor = AutoSurfaceElevated,
@@ -1168,7 +1168,7 @@ private fun UrlCopyRow(
             ) {
                 Icon(
                     imageVector = Icons.Default.ContentCopy,
-                    contentDescription = "Copy URL",
+                    contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_451),
                     tint = AutoCyanPrimary,
                     modifier = Modifier.size(18.dp)
                 )
@@ -1217,7 +1217,7 @@ private fun QuickAppButton(
 
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    val clip = ClipData.newPlainText("CastDrive URL", text)
+    val clip = ClipData.newPlainText(com.example.i18n.CnStrings.get(com.example.R.string.cn_452), text)
     clipboard.setPrimaryClip(clip)
 }
 
