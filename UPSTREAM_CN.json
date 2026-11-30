@@ -1,0 +1,10 @@
+{
+  "originalVersion": "2.0.0",
+  "commit": "84bd991ba296f1c26c63e04b2988df34d532463e",
+  "localizedVersion": "2.0.0-CN.2",
+  "tag": "v2.0.0",
+  "applicationId": "com.aistudio.automirror.cxkmv.cn",
+  "license": "MIT",
+  "branch": "l10n/zh-CN-standalone",
+  "repository": "https://github.com/RSR-Projects/CastDrive"
+}
