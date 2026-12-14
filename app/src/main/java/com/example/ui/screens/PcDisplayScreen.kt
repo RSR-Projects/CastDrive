@@ -174,7 +174,7 @@ private fun PcDisplaySetupView(
                 ) {
                     Icon(
                         imageVector = Icons.Default.DesktopWindows,
-                        contentDescription = "PC Display",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_288),
                         tint = AutoCyanPrimary,
                         modifier = Modifier.size(28.dp)
                     )
@@ -183,7 +183,7 @@ private fun PcDisplaySetupView(
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "PC Second Display",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_289),
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary
@@ -196,7 +196,7 @@ private fun PcDisplaySetupView(
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = "SPACEDESK MODE",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_290),
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AutoCyanPrimary
@@ -204,7 +204,7 @@ private fun PcDisplaySetupView(
                         }
                     }
                     Text(
-                        text = "Use this phone/tablet as an extra PC monitor with touchscreen support",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_291),
                         fontSize = 11.sp,
                         color = AutoTextSecondary
                     )
@@ -231,7 +231,7 @@ private fun PcDisplaySetupView(
                     )
                     Spacer(modifier = Modifier.width(14.dp))
                     Text(
-                        text = "Connecting to PC display at ${clientState.ip}:${clientState.port}...",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_292, clientState.ip, clientState.port),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = AutoCyanPrimary
@@ -249,7 +249,7 @@ private fun PcDisplaySetupView(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Connection error: ${clientState.message}",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_293, clientState.message),
                     color = AutoRedAlert,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(14.dp)
@@ -273,13 +273,13 @@ private fun PcDisplaySetupView(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.Sensors,
-                            contentDescription = "Scan",
+                            contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_294),
                             tint = AutoCyanPrimary,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Discovered PCs on Network",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_295),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary
@@ -293,7 +293,7 @@ private fun PcDisplaySetupView(
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Text(
-                            text = "${discoveredDevices.size} Found",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_296, discoveredDevices.size),
                             fontSize = 11.sp,
                             color = AutoCyanPrimary,
                             fontWeight = FontWeight.Bold
@@ -315,18 +315,18 @@ private fun PcDisplaySetupView(
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
                                 imageVector = Icons.Default.DesktopWindows,
-                                contentDescription = "Scanning",
+                                contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_297),
                                 tint = AutoTextMuted,
                                 modifier = Modifier.size(36.dp)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Scanning for CastDrive PC...",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_298),
                                 fontSize = 13.sp,
                                 color = AutoTextSecondary
                             )
                             Text(
-                                text = "Start CastDrive.exe on your PC and enable 'PC Display Server'",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_299),
                                 fontSize = 11.sp,
                                 color = AutoTextMuted
                             )
@@ -352,7 +352,7 @@ private fun PcDisplaySetupView(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.DesktopWindows,
-                                            contentDescription = "PC",
+                                            contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_300),
                                             tint = AutoCyanPrimary,
                                             modifier = Modifier.size(24.dp)
                                         )
@@ -365,7 +365,7 @@ private fun PcDisplaySetupView(
                                                 color = AutoTextPrimary
                                             )
                                             Text(
-                                                text = "${device.ip} • Port ${device.port}",
+                                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_301, device.ip, device.port),
                                                 fontSize = 12.sp,
                                                 color = AutoSkySecondary
                                             )
@@ -382,7 +382,7 @@ private fun PcDisplaySetupView(
                                         modifier = Modifier.height(36.dp)
                                     ) {
                                         Text(
-                                            text = "CONNECT",
+                                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_302),
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -412,7 +412,7 @@ private fun PcDisplaySetupView(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "USB Tethering Direct Connect",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_304),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
@@ -421,7 +421,7 @@ private fun PcDisplaySetupView(
 
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "Plug USB cable from phone to PC and turn on USB Tethering. Provides zero-latency, 60 FPS performance without using Wi-Fi.",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_305),
                     fontSize = 11.sp,
                     color = AutoTextSecondary
                 )
@@ -444,7 +444,7 @@ private fun PcDisplaySetupView(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Connect via USB (Zero-Lag)",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_306),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -461,7 +461,7 @@ private fun PcDisplaySetupView(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Manual PC IP Connect",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_307),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = AutoTextPrimary
@@ -476,7 +476,7 @@ private fun PcDisplaySetupView(
                     OutlinedTextField(
                         value = manualIpInput,
                         onValueChange = onManualIpChange,
-                        placeholder = { Text("e.g. 192.168.1.50", color = AutoTextMuted, fontSize = 13.sp) },
+                        placeholder = { Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_308), color = AutoTextMuted, fontSize = 13.sp) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
@@ -506,7 +506,7 @@ private fun PcDisplaySetupView(
                         modifier = Modifier.height(50.dp)
                     ) {
                         Text(
-                            text = "CONNECT",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_302),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -526,13 +526,13 @@ private fun PcDisplaySetupView(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Info,
-                        contentDescription = "Info",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_310),
                         tint = AutoSkySecondary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "How Second Display (Spacedesk mode) Works",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_311),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
@@ -540,12 +540,12 @@ private fun PcDisplaySetupView(
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("1. Launch CastDrive.exe on your Windows computer.", fontSize = 12.sp, color = AutoTextSecondary)
-                Text("2. Click on 'PC Display Server (Second Screen)' on the PC app.", fontSize = 12.sp, color = AutoTextSecondary)
-                Text("3. Tap your PC from Discovered PCs list above.", fontSize = 12.sp, color = AutoTextSecondary)
-                Text("4. On your PC, press Windows Key + P and select 'Extend' to use this device as an independent second monitor!", fontSize = 12.sp, color = AutoCyanPrimary, fontWeight = FontWeight.SemiBold)
+                Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_312), fontSize = 12.sp, color = AutoTextSecondary)
+                Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_313), fontSize = 12.sp, color = AutoTextSecondary)
+                Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_314), fontSize = 12.sp, color = AutoTextSecondary)
+                Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_315), fontSize = 12.sp, color = AutoCyanPrimary, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
-                Text("• Touchscreen works: Touch/swipe on this screen controls your Windows mouse cursor.", fontSize = 11.sp, color = AutoTextMuted)
+                Text(com.example.i18n.CnStrings.get(com.example.R.string.cn_316), fontSize = 11.sp, color = AutoTextMuted)
             }
         }
     }
