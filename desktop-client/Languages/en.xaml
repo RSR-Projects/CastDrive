@@ -1,0 +1,139 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="UiCastDriveAutomotiveScreenMirroringSecondDisplay" xml:space="preserve">CastDrive - Automotive Screen Mirroring &amp; Second Display</sys:String>
+    <sys:String x:Key="UiLOWLATENCY" xml:space="preserve">LOW LATENCY</sys:String>
+    <sys:String x:Key="UiLocalNetworkActive" xml:space="preserve">📶 Local Network Active</sys:String>
+    <sys:String x:Key="UiReady" xml:space="preserve">Ready</sys:String>
+    <sys:String x:Key="UiRefresh" xml:space="preserve">⟳ Refresh</sys:String>
+    <sys:String x:Key="UiRefreshDisplaysNetwork" xml:space="preserve">Refresh Displays &amp; Network</sys:String>
+    <sys:String x:Key="UiCastPhone" xml:space="preserve">📱 Cast Phone</sys:String>
+    <sys:String x:Key="UiReceiveAndroidScreen" xml:space="preserve">Receive Android Screen</sys:String>
+    <sys:String x:Key="UiPCDisplay" xml:space="preserve">🖥️ PC Display</sys:String>
+    <sys:String x:Key="UiSecondScreenspacedesk" xml:space="preserve">Second Screen (spacedesk)</sys:String>
+    <sys:String x:Key="UiBrowser" xml:space="preserve">🌐 Browser</sys:String>
+    <sys:String x:Key="UiZeroInstallStream" xml:space="preserve">Zero-Install Stream</sys:String>
+    <sys:String x:Key="UiSetupGuide" xml:space="preserve">❓ Setup Guide</sys:String>
+    <sys:String x:Key="UiHowToSpacedesk" xml:space="preserve">How-To &amp; Spacedesk</sys:String>
+    <sys:String x:Key="UiAudio" xml:space="preserve">🔊 Audio</sys:String>
+    <sys:String x:Key="UiFitFill" xml:space="preserve">Fit / Fill</sys:String>
+    <sys:String x:Key="UiRotate" xml:space="preserve">↻ Rotate</sys:String>
+    <sys:String x:Key="UiFullscreen" xml:space="preserve">⛶ Fullscreen</sys:String>
+    <sys:String x:Key="UiPhoneIP" xml:space="preserve">Phone IP:</sys:String>
+    <sys:String x:Key="UiCONNECT" xml:space="preserve">CONNECT</sys:String>
+    <sys:String x:Key="UiDISCONNECT" xml:space="preserve">DISCONNECT</sys:String>
+    <sys:String x:Key="UiReadytoReceivePhoneMirror" xml:space="preserve">Ready to Receive Phone Mirror</sys:String>
+    <sys:String x:Key="UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch" xml:space="preserve">Connect your Android phone to display the screen with real-time reverse touch control and low-latency audio.</sys:String>
+    <sys:String x:Key="UiQuickSteps" xml:space="preserve">Quick Steps:</sys:String>
+    <sys:String x:Key="Ui1OpenCastDriveonyourphoneandtapSTARTTRANSMITTER" xml:space="preserve">1. Open CastDrive on your phone and tap 'START TRANSMITTER'.</sys:String>
+    <sys:String x:Key="Ui2EnsurePhonePCareonthesameWiFiHotspotorUSBCable" xml:space="preserve">2. Ensure Phone &amp; PC are on the same Wi-Fi, Hotspot, or USB Cable.</sys:String>
+    <sys:String x:Key="Ui3ClickCONNECTabovePhoneIPisautomaticallyfilledin" xml:space="preserve">3. Click CONNECT above (Phone IP is automatically filled in!).</sys:String>
+    <sys:String x:Key="UiFPS0" xml:space="preserve">FPS: 0</sys:String>
+    <sys:String x:Key="UiBitrate0kbps" xml:space="preserve">Bitrate: 0 kbps</sys:String>
+    <sys:String x:Key="UiRes0x0" xml:space="preserve">Res: 0x0</sys:String>
+    <sys:String x:Key="UiLatency0ms" xml:space="preserve">Latency: ~0 ms</sys:String>
+    <sys:String x:Key="UiPCSecondDisplayServer" xml:space="preserve">PC Second Display Server</sys:String>
+    <sys:String x:Key="UiSPACEDESKEXTENDEDDESKTOP" xml:space="preserve">SPACEDESK / EXTENDED DESKTOP</sys:String>
+    <sys:String x:Key="UiTurnsyourphoneortabletintoanindependentsecondarymonitorwithtouchs" xml:space="preserve">Turns your phone or tablet into an independent secondary monitor with touchscreen feedback.</sys:String>
+    <sys:String x:Key="UiWindowsMultiMonitorStatus" xml:space="preserve">Windows Multi-Monitor Status</sys:String>
+    <sys:String x:Key="Ui1PhysicalDisplayDetected" xml:space="preserve">1 Physical Display Detected</sys:String>
+    <sys:String x:Key="UiHowWindowsMultiMonitorSpacedeskwork" xml:space="preserve">💡 How Windows Multi-Monitor &amp; Spacedesk work:</sys:String>
+    <sys:String x:Key="UiWindowsrequiresaseconddisplayoutputdevicetoenableExtendDesktopWin" xml:space="preserve">Windows requires a second display output device to enable 'Extend Desktop' (Win + P). To use your phone as an independent extended screen, you have 3 easy options:</sys:String>
+    <sys:String x:Key="Ui1MicrosoftIddCxVirtualDisplayDriverTheopensourcedriversametechnol" xml:space="preserve">1. ⚡ Microsoft IddCx Virtual Display Driver: The open-source driver (same technology as Spacedesk) creates a virtual 2nd monitor in Windows without any hardware!</sys:String>
+    <sys:String x:Key="Ui2VirtualSplitWorkspaceSplitsyourwidescreensoyourphonedisplaysther" xml:space="preserve">2. 📐 Virtual Split Workspace: Splits your wide screen so your phone displays the right half as an extra workspace!</sys:String>
+    <sys:String x:Key="Ui3AppWindowProjectionStreamaspecificappBrowserCodeNotesDiscordexcl" xml:space="preserve">3. 🪟 App Window Projection: Stream a specific app (Browser, Code, Notes, Discord) exclusively to the phone!</sys:String>
+    <sys:String x:Key="UiSetupMicrosoftIddCxDriverSpacedeskMethod" xml:space="preserve">⚡ Setup Microsoft IddCx Driver (Spacedesk Method)</sys:String>
+    <sys:String x:Key="UiInstallormanageopensourceMicrosoftIndirectDisplayDriverIddCx" xml:space="preserve">Install or manage open-source Microsoft Indirect Display Driver (IddCx)</sys:String>
+    <sys:String x:Key="UiWindowsDisplaySettings" xml:space="preserve">⚙ Windows Display Settings</sys:String>
+    <sys:String x:Key="UiWindowsExtendWinP" xml:space="preserve">⛶ Windows Extend (Win + P)</sys:String>
+    <sys:String x:Key="UiSecondDisplayStreamingConfiguration" xml:space="preserve">Second Display Streaming Configuration</sys:String>
+    <sys:String x:Key="UiRefreshMonitors" xml:space="preserve">⟳ Refresh Monitors</sys:String>
+    <sys:String x:Key="UiDetectnewlyconnectedorenabledmonitors" xml:space="preserve">Detect newly connected or enabled monitors</sys:String>
+    <sys:String x:Key="UiScreenWorkspaceTarget" xml:space="preserve">Screen / Workspace Target:</sys:String>
+    <sys:String x:Key="UiStreamingDisplay2Extended2ndMonitor" xml:space="preserve">Streaming: Display 2 (Extended 2nd Monitor)</sys:String>
+    <sys:String x:Key="UiPerformancePreset" xml:space="preserve">Performance Preset:</sys:String>
+    <sys:String x:Key="UiUltraFast60FPSNativeUncroppedDPI" xml:space="preserve">Ultra Fast (60 FPS - Native Uncropped DPI)</sys:String>
+    <sys:String x:Key="UiBalanced30FPSCrispSmooth" xml:space="preserve">Balanced (30 FPS - Crisp &amp; Smooth)</sys:String>
+    <sys:String x:Key="UiHighResolutionFullNativeResolution" xml:space="preserve">High Resolution (Full Native Resolution)</sys:String>
+    <sys:String x:Key="UiRefreshWindows" xml:space="preserve">⟳ Refresh Windows</sys:String>
+    <sys:String x:Key="UiSTARTSECONDDISPLAYSERVER" xml:space="preserve">▶ START SECOND DISPLAY SERVER</sys:String>
+    <sys:String x:Key="UiSTOPSERVER" xml:space="preserve">■ STOP SERVER</sys:String>
+    <sys:String x:Key="UiServerrunningonport8088BroadcastingUDPbeacon" xml:space="preserve">Server running on port 8088 | Broadcasting UDP beacon</sys:String>
+    <sys:String x:Key="UiStreaming0FPS0ClientsConnected" xml:space="preserve">Streaming 0 FPS | 0 Clients Connected</sys:String>
+    <sys:String x:Key="UiHowtoUseasanExtendedSecondMonitor" xml:space="preserve">How to Use as an Extended Second Monitor</sys:String>
+    <sys:String x:Key="Ui1ClickSTARTSECONDDISPLAYSERVERabove" xml:space="preserve">1. Click 'START SECOND DISPLAY SERVER' above.</sys:String>
+    <sys:String x:Key="Ui2OnyourAndroidphonetapthePCDisplaytabnexttoBrowser" xml:space="preserve">2. On your Android phone, tap the 'PC Display' tab (next to Browser).</sys:String>
+    <sys:String x:Key="Ui3YourPCwillappearautomaticallyinthelisttapCONNECT" xml:space="preserve">3. Your PC will appear automatically in the list — tap CONNECT!</sys:String>
+    <sys:String x:Key="Ui4Thefullscreeniscapturedatnativeresolutionwithzerocutoffsidesandp" xml:space="preserve">4. The full screen is captured at native resolution with zero cut-off sides, and phone touches control your mouse!</sys:String>
+    <sys:String x:Key="UiZeroInstallInBrowserReceiver" xml:space="preserve">🌐 Zero-Install In-Browser Receiver</sys:String>
+    <sys:String x:Key="UiNodesktopinstallationrequiredAnycomputerortabletonthesamenetworkc" xml:space="preserve">No desktop installation required. Any computer or tablet on the same network can view the stream via browser.</sys:String>
+    <sys:String x:Key="UiLocalWebAddress" xml:space="preserve">Local Web Address:</sys:String>
+    <sys:String x:Key="UiOpeninDefaultBrowser" xml:space="preserve">Open in Default Browser</sys:String>
+    <sys:String x:Key="UiCastDrivePCAndroidSetupGuide" xml:space="preserve">📖 CastDrive PC &amp; Android Setup Guide</sys:String>
+    <sys:String x:Key="UiModeAPhoneScreenMirrortoPC" xml:space="preserve">Mode A: Phone Screen Mirror to PC</sys:String>
+    <sys:String x:Key="UiStartCastDriveonAndroidTapSTARTTRANSMITTERInCastDrivePCclickCONNE" xml:space="preserve">• Start CastDrive on Android ➔ Tap START TRANSMITTER ➔ In CastDrive PC click CONNECT.</sys:String>
+    <sys:String x:Key="UiModeBPhoneasSecondDisplayforPCSpacedeskStyle" xml:space="preserve">Mode B: Phone as Second Display for PC (Spacedesk Style)</sys:String>
+    <sys:String x:Key="UiInCastDrivePCswitchtoPCDisplaytabClickSTARTSECONDDISPLAYSERVEROnA" xml:space="preserve">• In CastDrive PC switch to 'PC Display' tab ➔ Click 'START SECOND DISPLAY SERVER'.
+• On Android tap the 'PC Display' tab ➔ Tap your PC to connect.
+• Full physical pixel resolution is captured without any cut-off edges!</sys:String>
+    <sys:String x:Key="UiZeroLatencywithUSBTethering" xml:space="preserve">Zero Latency with USB Tethering</sys:String>
+    <sys:String x:Key="UiPlugyourphoneintoPCwithaUSBcableandenableUSBTetheringinAndroidnet" xml:space="preserve">• Plug your phone into PC with a USB cable and enable 'USB Tethering' in Android network settings. This establishes a high-speed direct local link with sub-20ms latency!</sys:String>
+    <sys:String x:Key="UiShortcuts" xml:space="preserve">⌨ Shortcuts: </sys:String>
+    <sys:String x:Key="UiEscBackHHomeRRecentsF11Fullscreen" xml:space="preserve">Esc = Back | H = Home | R = Recents | F11 = Fullscreen</sys:String>
+    <sys:String x:Key="UiSendBackEsc" xml:space="preserve">Send Back (Esc)</sys:String>
+    <sys:String x:Key="UiSendHomeH" xml:space="preserve">Send Home (H)</sys:String>
+    <sys:String x:Key="UiSendRecentsR" xml:space="preserve">Send Recents (R)</sys:String>
+    <sys:String x:Key="StatusDisplaymonitorIndexPrimarywxhdevName" xml:space="preserve">🖥️ Display {0} (Primary - {1}x{2}) [{3}]</sys:String>
+    <sys:String x:Key="StatusDisplaymonitorIndexExtended2ndMonitorwxhdevNameRECOMMENDED" xml:space="preserve">🖥️ Display {0} (Extended 2nd Monitor - {1}x{2}) [{3}] ⭐ RECOMMENDED</sys:String>
+    <sys:String x:Key="StatusPrimaryDisplayprimaryPhysicalWxprimaryPhysicalHFullScreenNoCrop" xml:space="preserve">🖥️ Primary Display ({0}x{1}) [Full Screen / No Crop]</sys:String>
+    <sys:String x:Key="StatusVirtualSplitWorkspaceRightHalfhalfWxbaseScreenHeightSidebySide" xml:space="preserve">📐 Virtual Split Workspace: Right Half ({0}x{1}) [Side-by-Side]</sys:String>
+    <sys:String x:Key="StatusVirtualSplitWorkspaceLeftHalfhalfWxbaseScreenHeightSidebySide" xml:space="preserve">📐 Virtual Split Workspace: Left Half ({0}x{1}) [Side-by-Side]</sys:String>
+    <sys:String x:Key="StatusDedicatedAppWindowProjectionSelectspecificappwindowbelow" xml:space="preserve">🪟 Dedicated App Window Projection (Select specific app window below)</sys:String>
+    <sys:String x:Key="StatusphysCountDisplaysDetectedExtended2ndMonitorReady" xml:space="preserve">{0} Displays Detected (Extended 2nd Monitor Ready!)</sys:String>
+    <sys:String x:Key="Status1PhysicalDisplayExtendedmodesavailablebelow" xml:space="preserve">1 Physical Display (Extended modes available below)</sys:String>
+    <sys:String x:Key="StatusStreamingPrimaryDisplay1selectedTargetWidthxselectedTargetHeightM" xml:space="preserve">Streaming: Primary Display 1 ({0}x{1}) [Mirroring]</sys:String>
+    <sys:String x:Key="StatusStreamingExtended2ndMonitorselectedTargetWidthxselectedTargetHeig" xml:space="preserve">Streaming: Extended 2nd Monitor ({0}x{1} - {2}) [True 2nd Display]</sys:String>
+    <sys:String x:Key="StatusStreamingVirtualSplitWorkspaceRightHalfselectedTargetWidthxselect" xml:space="preserve">Streaming: Virtual Split Workspace (Right Half - {0}x{1})</sys:String>
+    <sys:String x:Key="StatusStreamingVirtualSplitWorkspaceLeftHalfselectedTargetWidthxselecte" xml:space="preserve">Streaming: Virtual Split Workspace (Left Half - {0}x{1})</sys:String>
+    <sys:String x:Key="StatusStreamingDedicatedAppWindow" xml:space="preserve">Streaming: Dedicated App Window</sys:String>
+    <sys:String x:Key="StatusStreamingselectedTargetTitle" xml:space="preserve">Streaming: {0}</sys:String>
+    <sys:String x:Key="StatusUSBTetheringActiveip" xml:space="preserve">⚡ USB Tethering Active ({0})</sys:String>
+    <sys:String x:Key="StatusWiFiip" xml:space="preserve">📶 Wi-Fi ({0})</sys:String>
+    <sys:String x:Key="StatusDetectedsenderName" xml:space="preserve">Detected: {0}</sys:String>
+    <sys:String x:Key="StatusPleaseenteryourphonesIPaddress" xml:space="preserve">Please enter your phone's IP address.</sys:String>
+    <sys:String x:Key="StatusCONNECTING" xml:space="preserve">CONNECTING...</sys:String>
+    <sys:String x:Key="StatusCONNECT" xml:space="preserve">CONNECT</sys:String>
+    <sys:String x:Key="StatusReady" xml:space="preserve">Ready</sys:String>
+    <sys:String x:Key="StatusStreamingip" xml:space="preserve">Streaming {0}</sys:String>
+    <sys:String x:Key="StatusConnectionFailed" xml:space="preserve">Connection Failed</sys:String>
+    <sys:String x:Key="StatusResbitmapPixelWidthxbitmapPixelHeight" xml:space="preserve">Res: {0}x{1}</sys:String>
+    <sys:String x:Key="StatusLatencyintMathMax5latencyMsms" xml:space="preserve">Latency: ~{0} ms</sys:String>
+    <sys:String x:Key="StatusFPSfps" xml:space="preserve">FPS: {0}</sys:String>
+    <sys:String x:Key="StatusBitratekbpskbps" xml:space="preserve">Bitrate: {0} kbps</sys:String>
+    <sys:String x:Key="StatusRotatecurrentRotationAngle" xml:space="preserve">↻ Rotate ({0}°)</sys:String>
+    <sys:String x:Key="StatusAspectFill" xml:space="preserve">Aspect: Fill</sys:String>
+    <sys:String x:Key="StatusAspectFit" xml:space="preserve">Aspect: Fit</sys:String>
+    <sys:String x:Key="StatusExitFullscreen" xml:space="preserve">Exit Fullscreen</sys:String>
+    <sys:String x:Key="StatusFullscreen" xml:space="preserve">⛶ Fullscreen</sys:String>
+    <sys:String x:Key="StatusSecondDisplayServerRunningonlocalIpDEFAULTTCPPORT" xml:space="preserve">Second Display Server Running on {0}:{1}</sys:String>
+    <sys:String x:Key="StatusServerActive" xml:space="preserve">Server Active</sys:String>
+    <sys:String x:Key="StatusFailedtostartPCDisplayServerexMessage" xml:space="preserve">Failed to start PC Display Server: {0}</sys:String>
+    <sys:String x:Key="StatusServerError" xml:space="preserve">Server Error</sys:String>
+    <sys:String x:Key="StatusStreamingcaptureWxcaptureHshortTitleConnectedserverClientsCountph" xml:space="preserve">Streaming {0}x{1} ({2}) | Connected: {3} phone(s)</sys:String>
+    <sys:String x:Key="StatusMicrosoftIddCxVirtualDisplayDriver" xml:space="preserve">Microsoft IddCx Virtual Display Driver</sys:String>
+    <sys:String x:Key="StatusCouldnotconnecttoipDEFAULTTCPPORTnnEnsuren1STARTTRANSMITTERisacti" xml:space="preserve">Could not connect to {0}:{1}.
+
+Ensure:
+1. 'START TRANSMITTER' is active on your phone.
+2. PC &amp; Phone are connected to same Wi-Fi or USB tether.
+
+Error: {2}</sys:String>
+    <sys:String x:Key="StatusTouseyourphoneasagenuineextendedsecondarymonitorkbdWinkbdkbdPkbdE" xml:space="preserve">To use your phone as a genuine extended secondary monitor (&lt;kbd&gt;Win&lt;/kbd&gt; + &lt;kbd&gt;P&lt;/kbd&gt; Extend):
+
+</sys:String>
+    <sys:String x:Key="Status1WindowsneedsanIndirectDisplayDriverIddCxtocreateavirtual2ndscree" xml:space="preserve">1. Windows needs an Indirect Display Driver (IddCx) to create a virtual 2nd screen.
+</sys:String>
+    <sys:String x:Key="Status2Therecommended100opensourcetoolisVirtualDisplayDriverbyVirtualDr" xml:space="preserve">2. The recommended 100% open-source tool is Virtual-Display-Driver (by VirtualDrivers / MikeTheTech - MIT License).
+
+</sys:String>
+    <sys:String x:Key="StatusWouldyouliketoopentheofficialopensourceGitHubreleasepagetodownloa" xml:space="preserve">Would you like to open the official open-source GitHub release page to download the 1-click installer?</sys:String>
+    <sys:String x:Key="UiFollowSystemLanguage">Follow system</sys:String>
+</ResourceDictionary>
