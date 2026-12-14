@@ -20,14 +20,14 @@ class AutoMirrorCarInfoScreen(carContext: CarContext) : Screen(carContext) {
 
         val isStreaming = StreamServiceHub.isServiceRunning
         val statusText = if (isStreaming) {
-            "Broadcasting live (${StreamServiceHub.currentPreset.label})"
+            com.example.i18n.CnStrings.get(com.example.R.string.cn_2, StreamServiceHub.currentPreset.label)
         } else {
-            "Standby (Start mirroring in CastDrive on your phone)"
+            com.example.i18n.CnStrings.get(com.example.R.string.cn_3)
         }
 
         paneBuilder.addRow(
             Row.Builder()
-                .setTitle("Mirroring Status")
+                .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_4))
                 .addText(statusText)
                 .build()
         )
@@ -37,32 +37,32 @@ class AutoMirrorCarInfoScreen(carContext: CarContext) : Screen(carContext) {
         val streamUrl = if (networks.isNotEmpty()) {
             networks.joinToString(" • ") { "http://${it.ipAddress}:8080/stream" }
         } else {
-            "http://127.0.0.1:8080/stream (or connect to Wi-Fi/Hotspot)"
+            com.example.i18n.CnStrings.get(com.example.R.string.cn_6)
         }
 
         paneBuilder.addRow(
             Row.Builder()
-                .setTitle("Browser & LAN Stream URL")
+                .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_7))
                 .addText(streamUrl)
                 .build()
         )
 
         paneBuilder.addRow(
             Row.Builder()
-                .setTitle("Display Mode")
-                .addText("Hardware Surface rendering. Use the top Action buttons to toggle Fit/Fill scaling or Rotate display.")
+                .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_8))
+                .addText(com.example.i18n.CnStrings.get(com.example.R.string.cn_9))
                 .build()
         )
 
         paneBuilder.addRow(
             Row.Builder()
-                .setTitle("Android Auto Projection")
-                .addText("Direct zero-latency rendering to vehicle head-unit. Audio plays through car stereo speakers.")
+                .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_10))
+                .addText(com.example.i18n.CnStrings.get(com.example.R.string.cn_11))
                 .build()
         )
 
         return PaneTemplate.Builder(paneBuilder.build())
-            .setTitle("CastDrive Info & Setup")
+            .setTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_12))
             .setHeaderAction(Action.BACK)
             .build()
     }

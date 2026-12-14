@@ -632,11 +632,11 @@ class ScreenMirrorService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("CastDrive is Active")
-            .setContentText("Mirroring phone screen to car stereo (${currentPreset.label})")
+            .setContentTitle(com.example.i18n.CnStrings.get(com.example.R.string.cn_114))
+            .setContentText(com.example.i18n.CnStrings.get(com.example.R.string.cn_115, currentPreset.label))
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(openAppPendingIntent)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop Mirroring", stopPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, com.example.i18n.CnStrings.get(com.example.R.string.cn_116), stopPendingIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()
@@ -646,10 +646,10 @@ class ScreenMirrorService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "CastDrive Screen Stream Service",
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_117),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows notification while phone screen is being cast to car stereo"
+                description = com.example.i18n.CnStrings.get(com.example.R.string.cn_118)
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager?.createNotificationChannel(channel)

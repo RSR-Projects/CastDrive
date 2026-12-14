@@ -63,38 +63,38 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
     ) {
         // Option 1: USB Tethering (Ranked #1)
         MethodCard(
-            title = "Method 1: USB Tethering (RECOMMENDED)",
-            subtitle = "★ #1 Best for Minimal Latency & 60 FPS",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_453),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_454),
             icon = Icons.Default.Usb,
             accentColor = AutoCyanPrimary,
             pros = listOf(
-                "Sub-30ms ultra low latency (wired direct connection)",
-                "Zero Wi-Fi interference or lag spikes in traffic",
-                "Simultaneously charges your phone while driving",
-                "100% compatible with Android 7 & 8 Chinese head units"
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_455),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_456),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_457),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_458)
             ),
             steps = listOf(
-                "Plug your phone's USB charging cable into the Car Stereo USB port.",
-                "On your phone, go to Settings → Network / Hotspot → Enable 'USB Tethering'.",
-                "Open CastDrive on stereo and tap 'Connect USB Mirror (192.168.42.129)'. Done!"
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_459),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_460),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_461)
             )
         )
 
         // Option 2: Wi-Fi Hotspot (Ranked #2)
         MethodCard(
-            title = "Method 2: Wi-Fi Hotspot (Best Wireless)",
-            subtitle = "No USB cable required • Direct wireless link",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_462),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_463),
             icon = Icons.Default.WifiTethering,
             accentColor = AutoSkySecondary,
             pros = listOf(
-                "Completely wireless phone screen mirroring",
-                "No car router needed (phone creates the network)",
-                "Low latency (typically 40 - 60ms)"
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_464),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_465),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_466)
             ),
             steps = listOf(
-                "Turn on 'Personal Hotspot' or 'Portable Wi-Fi Hotspot' on your phone.",
-                "On your car stereo, connect to your phone's Wi-Fi hotspot in Wi-Fi settings.",
-                "Open CastDrive on stereo and tap the detected phone, or open the browser URL."
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_467),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_468),
+                com.example.i18n.CnStrings.get(com.example.R.string.cn_469)
             )
         )
 
@@ -109,13 +109,13 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.VolumeUp,
-                        contentDescription = "Audio",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_470),
                         tint = AutoSkySecondary,
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Direct In-Car Audio Streaming",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_471),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
@@ -125,7 +125,7 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "CastDrive captures internal device audio directly (Android 10+). Music, media, and navigation sounds stream synchronously with video frames to the CastDrive receiver and in-car web player without requiring external audio cabling.",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_472),
                     fontSize = 12.sp,
                     color = AutoTextSecondary,
                     lineHeight = 17.sp
@@ -144,20 +144,20 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Info,
-                        contentDescription = "Android Auto Alert",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_473),
                         tint = AutoAmber,
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "Not Showing in Android Auto?",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_474),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary
                         )
                         Text(
-                            text = "Google's Installer Check & How to Bypass",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_475),
                             fontSize = 11.sp,
                             color = AutoCyanPrimary,
                             fontWeight = FontWeight.SemiBold
@@ -168,7 +168,7 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Why it happens:\nModern Android Auto enforces a security check that verifies the app's installer source. If an APK was installed directly via file manager or browser, Google flags it as an unverified installer and silently hides it from the car's screen and 'Customize launcher', even with Developer settings & 'Unknown sources' turned on.",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_476),
                     fontSize = 12.sp,
                     color = AutoTextSecondary,
                     lineHeight = 17.sp
@@ -186,28 +186,28 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = "3 Proven Ways to Solve This:",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_477),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoGreenOk
                         )
 
                         Text(
-                            text = "1. KingInstaller (Recommended / No PC):\nDownload KingInstaller (open-source tool), open it, choose CastDrive.apk, and tap 'Install as KingInstaller'. It registers the package as installed by Google Play (com.android.vending), making it appear on the car immediately!",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_478),
                             fontSize = 11.sp,
                             color = AutoTextPrimary,
                             lineHeight = 16.sp
                         )
 
                         Text(
-                            text = "2. ADB Command (via PC / Mac / Bugjaeger):\nRun: adb install -r -i com.android.vending CastDrive.apk\nThe '-i' flag sets the installer source to Google Play.",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_479),
                             fontSize = 11.sp,
                             color = AutoTextPrimary,
                             lineHeight = 16.sp
                         )
 
                         Text(
-                            text = "3. Zero-Install In-Car Browser Mirroring:\nNo Android Auto bypass needed! Tap 'Start Mirroring' on this phone, then open http://192.168.42.129:8080 in the car stereo's browser for instant video streaming without app installation!",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_480),
                             fontSize = 11.sp,
                             color = AutoTextPrimary,
                             lineHeight = 16.sp
@@ -228,13 +228,13 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Info,
-                        contentDescription = "Info",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_481),
                         tint = AutoAmber,
                         modifier = Modifier.size(22.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Installing on Android 7 & 8 Head Units",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_482),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextPrimary
@@ -244,7 +244,7 @@ fun SetupGuideScreen(modifier: Modifier = Modifier) {
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "• Sideloading APK: Copy this app's APK to a USB flash drive, plug into car stereo, open 'ApkInstaller' or 'File Manager' on head unit, and tap Install.\n\n• Alternatively: If you don't want to install an APK on the car stereo, use Method 3 (Browser Mirroring) which runs directly inside the car stereo's Chrome browser!",
+                    text = com.example.i18n.CnStrings.get(com.example.R.string.cn_483),
                     fontSize = 12.sp,
                     color = AutoTextSecondary,
                     lineHeight = 18.sp
@@ -335,7 +335,7 @@ private fun MethodCard(
             ) {
                 Column(modifier = Modifier.padding(10.dp)) {
                     Text(
-                        text = "QUICK SETUP STEPS:",
+                        text = com.example.i18n.CnStrings.get(com.example.R.string.cn_484),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = AutoTextMuted
