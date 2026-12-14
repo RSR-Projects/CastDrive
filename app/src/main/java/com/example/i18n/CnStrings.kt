@@ -31,7 +31,8 @@ object AppLanguage {
         val systemLocale = systemConfiguration.locales[0] ?: Locale.ENGLISH
         val selectedTag = preferences(context).getString(LANGUAGE_TAG, SYSTEM) ?: SYSTEM
         val locale = Locale.forLanguageTag(resolveLanguage(selectedTag, systemLocale))
-        val configuration = Configuration(systemConfiguration).apply { setLocales(LocaleList(locale)) }
+        // Override only language so rotation and other live settings remain inherited.
+        val configuration = Configuration().apply { setLocales(LocaleList(locale)) }
         return context.createConfigurationContext(configuration)
     }
 
