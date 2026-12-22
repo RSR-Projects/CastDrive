@@ -384,11 +384,10 @@ namespace CastDrivePC
         {
             void Render()
             {
-                string text = UiText.Get(key, args);
+                var text = UiText.Get(key, args);
                 if (control is TextBlock label) label.Text = text;
                 else if (control is ContentControl button) button.Content = text;
             }
-
             _localizedState[control] = Render;
             Render();
         }
@@ -715,52 +714,128 @@ namespace CastDrivePC
 
         #region Network Display & Refresh
 
-        private string GetLocalIpAddress()
+        private sealed record PcNetwork(string Id, string Name, IPAddress Address, IPAddress? Broadcast, int Priority)
         {
+            public string Label => $"{Name} · {Address}";
+        }
+
+        private volatile PcNetwork? _pcNetwork;
+        private string _pcNetworkPreference = "auto";
+        private bool _populatingPcNetworks;
+        private bool _pcNetworkServerRunning;
+
+        private static bool IsCandidateAddress(IPAddress address)
+        {
+            if (address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(address))
+                return false;
+            byte[] b = address.GetAddressBytes();
+            return b[0] != 0 && b[0] < 224
+                && !(b[0] == 169 && b[1] == 254)
+                && !(b[0] == 198 && b[1] is 18 or 19);
+        }
+
+        private static IPAddress? GetSubnetBroadcast(IPAddress address, int prefixLength)
+        {
+            if (prefixLength <= 0 || prefixLength > 30) return null;
+            var bytes = address.GetAddressBytes();
+            for (int i = 0; i < 4; i++)
+            {
+                int bits = Math.Clamp(prefixLength - i * 8, 0, 8);
+                bytes[i] |= (byte)(255 >> bits);
+            }
+            return new IPAddress(bytes);
+        }
+
+        private static List<PcNetwork> ListPcNetworks()
+        {
+            var networks = new List<PcNetwork>();
+            foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (nic.OperationalStatus != OperationalStatus.Up ||
+                    nic.NetworkInterfaceType is NetworkInterfaceType.Loopback or NetworkInterfaceType.Tunnel)
+                    continue;
+
+                var name = $"{nic.Name} {nic.Description}";
+                if (new[] { "Mihomo", "Meta Tunnel", "Clash", "Wintun", "WireGuard", "Tailscale" }
+                    .Any(word => name.Contains(word, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+
+                try
+                {
+                    var properties = nic.GetIPProperties();
+                    bool gateway = properties.GatewayAddresses.Any(g => g.Address.AddressFamily == AddressFamily.InterNetwork
+                                                                        && !g.Address.Equals(IPAddress.Any));
+                    bool virtualAdapter = new[] { "virtual", "vEthernet", "Hyper-V", "VMware", "VirtualBox" }
+                        .Any(word => name.Contains(word, StringComparison.OrdinalIgnoreCase));
+                    foreach (var unicast in properties.UnicastAddresses)
+                    {
+                        var ip = unicast.Address;
+                        if (!IsCandidateAddress(ip)) continue;
+                        bool tethered = !virtualAdapter && ip.ToString().StartsWith("192.168.42.", StringComparison.Ordinal);
+                        int priority = tethered ? 0 : virtualAdapter ? 4 : gateway ? 1 : 2;
+                        networks.Add(new PcNetwork($"{nic.Id}/{ip}", nic.Name, ip,
+                            GetSubnetBroadcast(ip, unicast.PrefixLength), priority));
+                    }
+                }
+                catch (NetworkInformationException) { }
+            }
+            return networks.OrderBy(n => n.Priority).ThenBy(n => n.Name, StringComparer.OrdinalIgnoreCase).ThenBy(n => n.Id).ToList();
+        }
+
+        private void RefreshPcNetworks()
+        {
+            var networks = ListPcNetworks();
+            var manual = networks.FirstOrDefault(n => n.Id == _pcNetworkPreference);
+            if (manual == null) _pcNetworkPreference = "auto";
+            _pcNetwork = manual ?? networks.FirstOrDefault();
+            _populatingPcNetworks = true;
             try
             {
-                var interfaces = NetworkInterface.GetAllNetworkInterfaces()
-                    .Where(i => i.OperationalStatus == OperationalStatus.Up &&
-                                i.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-                    .ToList();
-
-                // Check for USB tethering (often starts with 192.168.42.)
-                foreach (var iface in interfaces)
-                {
-                    var props = iface.GetIPProperties();
-                    foreach (var addr in props.UnicastAddresses)
-                    {
-                        if (addr.Address.AddressFamily == AddressFamily.InterNetwork)
-                        {
-                            string ip = addr.Address.ToString();
-                            if (ip.StartsWith("192.168.42.")) return ip;
-                        }
-                    }
-                }
-
-                // Regular Wi-Fi or Ethernet
-                foreach (var iface in interfaces)
-                {
-                    var props = iface.GetIPProperties();
-                    foreach (var addr in props.UnicastAddresses)
-                    {
-                        if (addr.Address.AddressFamily == AddressFamily.InterNetwork && !addr.Address.ToString().StartsWith("169.254."))
-                        {
-                            return addr.Address.ToString();
-                        }
-                    }
-                }
+                PcNetworkPicker.Items.Clear();
+                var auto = new ComboBoxItem { Tag = "auto" };
+                auto.SetResourceReference(ContentControl.ContentProperty, "UiPcNetworkAuto");
+                PcNetworkPicker.Items.Add(auto);
+                foreach (var n in networks)
+                    PcNetworkPicker.Items.Add(new ComboBoxItem { Tag = n, Content = n.Label });
+                PcNetworkPicker.SelectedIndex = manual == null ? 0 : networks.IndexOf(manual) + 1;
             }
-            catch { }
-            return "127.0.0.1";
+            finally { _populatingPcNetworks = false; }
         }
+
+        private void PcNetworkPicker_DropDownOpened(object sender, EventArgs e)
+        {
+            RefreshNetworkDisplay();
+        }
+
+        private void PcNetworkPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_populatingPcNetworks || PcNetworkPicker.SelectedItem is not ComboBoxItem item) return;
+            var manual = item.Tag as PcNetwork;
+            _pcNetworkPreference = manual?.Id ?? "auto";
+            _pcNetwork = manual ?? ListPcNetworks().FirstOrDefault();
+            RenderNetworkDisplay();
+        }
+
+        private string GetLocalIpAddress() => _pcNetwork?.Address.ToString() ?? "127.0.0.1";
 
         private void RefreshNetworkDisplay()
         {
+            RefreshPcNetworks();
+            RenderNetworkDisplay();
+        }
+
+        private void RenderNetworkDisplay()
+        {
             string ip = GetLocalIpAddress();
-            bool isUsb = ip.StartsWith("192.168.42.");
+            bool isUsb = ip.StartsWith("192.168.42.", StringComparison.Ordinal);
             SetLocalizedText(TxtHeaderNetwork, isUsb ? "StatusUSBTetheringActiveip" : "StatusWiFiip", ip);
             TxtWebUrlPreview.Text = $"http://{ip}:{DEFAULT_HTTP_PORT}";
+            if (_pcNetwork == null)
+                SetLocalizedText(TxtServerStatus, "UiPcNetworkUnavailable");
+            else if (_pcNetworkServerRunning)
+                SetLocalizedText(TxtServerStatus, "StatusSecondDisplayServerRunningonlocalIpDEFAULTTCPPORT", ip, DEFAULT_TCP_PORT);
+            else
+                SetLocalizedText(TxtServerStatus, "UiPcNetworkSelected", _pcNetwork.Name, ip);
         }
 
         private void BtnRefreshNet_Click(object sender, RoutedEventArgs e)
@@ -812,6 +887,74 @@ namespace CastDrivePC
 
         #region Phone Receiver Mode (Phone -> PC)
 
+        private sealed record DiscoveredPhone(string Name, string Ip, long SeenAt);
+        private readonly Dictionary<string, DiscoveredPhone> _discoveredPhones = new();
+        private bool _settingPhoneIp;
+        private bool _userPickedPhone;
+
+        private void ForgetExpiredPhones()
+        {
+            long cutoff = Environment.TickCount64 - 10000; // Android advertises every 1.5 s.
+            foreach (string key in _discoveredPhones.Where(pair => pair.Value.SeenAt < cutoff).Select(pair => pair.Key).ToArray())
+                _discoveredPhones.Remove(key);
+        }
+
+        private void OnPhoneDiscovered(string name, string ip)
+        {
+            ForgetExpiredPhones();
+            _discoveredPhones[ip] = new DiscoveredPhone(name, ip, Environment.TickCount64);
+            if (_tcpClient != null || _userPickedPhone || _discoveredPhones.Count != 1) return;
+            SetPhoneIp(ip, false);
+            SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", name);
+            DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
+        }
+
+        private void SetPhoneIp(string ip, bool userChoice)
+        {
+            _settingPhoneIp = true;
+            TxtIpAddress.Text = ip;
+            _settingPhoneIp = false;
+            _userPickedPhone = userChoice;
+        }
+
+        private void TxtIpAddress_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!_settingPhoneIp) _userPickedPhone = !string.IsNullOrWhiteSpace(TxtIpAddress.Text);
+        }
+
+        private void BtnPhonePicker_Click(object sender, RoutedEventArgs e)
+        {
+            var menu = BtnPhonePicker.ContextMenu;
+            ForgetExpiredPhones();
+            menu.Items.Clear();
+            var rowStyle = (Style)menu.Resources["PhoneMenuRow"];
+            foreach (var phone in _discoveredPhones.Values.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ThenBy(p => p.Ip))
+            {
+                string label = phone.Name + "  ·  " + phone.Ip;
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(new TextBlock
+                {
+                    Width = 22,
+                    Text = phone.Ip == TxtIpAddress.Text.Trim() ? "✓" : "",
+                    Foreground = (System.Windows.Media.Brush)FindResource("AutoCyanPrimary")
+                });
+                row.Children.Add(new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, MaxWidth = 430 });
+                var item = new MenuItem { Header = row, Style = rowStyle, ToolTip = label };
+                System.Windows.Automation.AutomationProperties.SetName(item, label);
+                item.Click += (_, _) =>
+                {
+                    if (_tcpClient != null) return;
+                    SetPhoneIp(phone.Ip, true);
+                    SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", phone.Name);
+                };
+                menu.Items.Add(item);
+            }
+            if (menu.Items.Count == 0)
+                menu.Items.Add(new MenuItem { Header = new TextBlock { Text = UiText.Get("UiNoPhonesDiscovered"), TextWrapping = TextWrapping.Wrap, MaxWidth = 430 }, Style = rowStyle, IsEnabled = false });
+            menu.PlacementTarget = PhoneIpFrame;
+            menu.IsOpen = true;
+        }
+
         private void StartUdpDiscovery()
         {
             _discoveryCts = new CancellationTokenSource();
@@ -841,15 +984,11 @@ namespace CastDrivePC
                                 string senderName = root.TryGetProperty("name", out var nameProp) ? nameProp.GetString() ?? "Phone" : "Phone";
                                 string ip = root.TryGetProperty("ip", out var ipProp) ? ipProp.GetString() ?? result.RemoteEndPoint.Address.ToString() : result.RemoteEndPoint.Address.ToString();
 
-                                Dispatcher.Invoke(() =>
-                                {
-                                    if (_tcpClient == null || !_tcpClient.Connected)
-                                    {
-                                        TxtIpAddress.Text = ip;
-                                        SetLocalizedText(TxtStatusBadge, "StatusDetectedsenderName", senderName);
-                                        DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
-                                    }
-                                });
+                                if (root.TryGetProperty("role", out var role) && role.GetString() != "sender") continue;
+                                if (!IPAddress.TryParse(ip, out var parsed) || parsed.AddressFamily != AddressFamily.InterNetwork ||
+                                    IPAddress.IsLoopback(parsed) || parsed.Equals(IPAddress.Any) || parsed.Equals(IPAddress.Broadcast)) continue;
+                                string phoneIp = parsed.ToString();
+                                Dispatcher.Invoke(() => OnPhoneDiscovered(senderName, phoneIp));
                             }
                         }
                         catch { }
@@ -866,6 +1005,7 @@ namespace CastDrivePC
         private async void BtnConnect_Click(object sender, RoutedEventArgs e)
         {
             string ip = TxtIpAddress.Text.Trim();
+            if (_tcpClient != null) return;
             if (string.IsNullOrEmpty(ip))
             {
                 MessageBox.Show(UiText.Get("StatusPleaseenteryourphonesIPaddress"), "CastDrive", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -873,6 +1013,9 @@ namespace CastDrivePC
             }
 
             BtnConnect.IsEnabled = false;
+            BtnPhonePicker.IsEnabled = false;
+            TxtIpAddress.IsReadOnly = true;
+            BtnPhonePicker.ContextMenu.IsOpen = false;
             SetLocalizedText(BtnConnect, "StatusCONNECTING");
 
             try
@@ -939,6 +1082,8 @@ namespace CastDrivePC
                 BtnConnect.Visibility = Visibility.Visible;
                 BtnDisconnect.Visibility = Visibility.Collapsed;
                 BtnConnect.IsEnabled = true;
+                BtnPhonePicker.IsEnabled = true;
+                TxtIpAddress.IsReadOnly = false;
                 SetLocalizedText(BtnConnect, "StatusCONNECT");
 
                 PlaceholderPanel.Visibility = Visibility.Visible;
@@ -1318,7 +1463,7 @@ namespace CastDrivePC
 
             _serverCts = new CancellationTokenSource();
             var token = _serverCts.Token;
-            string localIp = GetLocalIpAddress();
+            RefreshNetworkDisplay();
 
             try
             {
@@ -1332,8 +1477,9 @@ namespace CastDrivePC
 
                 BtnStartServer.Visibility = Visibility.Collapsed;
                 BtnStopServer.Visibility = Visibility.Visible;
-                ServerActiveBanner.Visibility = Visibility.Visible;
-                SetLocalizedText(TxtServerStatus, "StatusSecondDisplayServerRunningonlocalIpDEFAULTTCPPORT", localIp, DEFAULT_TCP_PORT);
+                _pcNetworkServerRunning = true;
+                TxtServerStats.Visibility = Visibility.Visible;
+                RenderNetworkDisplay();
                 SetLocalizedText(TxtStatusBadge, "StatusServerActive");
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x00, 0xF5, 0xD4));
 
@@ -1344,7 +1490,7 @@ namespace CastDrivePC
                 Task.Run(() => AcceptHttpClientsLoop(_serverHttpListener, token), token);
 
                 // 3. UDP Beacon Broadcast (every 1.5s) so Phone detects this PC automatically!
-                Task.Run(() => BroadcastServerBeaconsLoop(localIp, token), token);
+                Task.Run(() => BroadcastServerBeaconsLoop(token), token);
 
                 // 4. Ultra-low latency uncropped screen capture loop
                 int fps = CmbQuality.SelectedIndex == 0 ? 60 : (CmbQuality.SelectedIndex == 1 ? 30 : 25);
@@ -1386,7 +1532,9 @@ namespace CastDrivePC
             {
                 BtnStartServer.Visibility = Visibility.Visible;
                 BtnStopServer.Visibility = Visibility.Collapsed;
-                ServerActiveBanner.Visibility = Visibility.Collapsed;
+                _pcNetworkServerRunning = false;
+                TxtServerStats.Visibility = Visibility.Collapsed;
+                RenderNetworkDisplay();
                 SetLocalizedText(TxtStatusBadge, "StatusReady");
                 DotStatus.Fill = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
             });
@@ -1422,6 +1570,19 @@ namespace CastDrivePC
 
                     var reader = new StreamReader(stream, Encoding.ASCII);
                     string? line = await reader.ReadLineAsync(token);
+                    // Legacy Android clients ask for audio even on the video-only PC display.
+                    // Never send MJPEG bytes to their PCM audio player.
+                    var request = line?.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries);
+                    if (request is { Length: 3 } && request[0] == "GET"
+                        && request[1].Split('?', 2)[0].Equals("/audio", StringComparison.OrdinalIgnoreCase))
+                    {
+                        using (client)
+                        {
+                            var empty = Encoding.ASCII.GetBytes("HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n");
+                            await stream.WriteAsync(empty, token);
+                        }
+                        continue;
+                    }
                     if (line != null && line.StartsWith("GET"))
                     {
                         string header = "HTTP/1.1 200 OK\r\n" +
@@ -1545,33 +1706,38 @@ namespace CastDrivePC
             }
         }
 
-        private async Task BroadcastServerBeaconsLoop(string localIp, CancellationToken token)
+        private async Task BroadcastServerBeaconsLoop(CancellationToken token)
         {
-            using var udp = new UdpClient();
-            udp.EnableBroadcast = true;
-
-            string machineName = Environment.MachineName;
-
-            while (!token.IsCancellationRequested)
+            try
             {
-                try
+                while (!token.IsCancellationRequested)
                 {
-                    string json = $"{{\"type\":\"castdrive_beacon\",\"role\":\"pc_display_server\",\"name\":\"{machineName} (PC Display)\",\"ip\":\"{localIp}\",\"port\":{DEFAULT_TCP_PORT},\"tcpPort\":{DEFAULT_TCP_PORT},\"webPort\":{DEFAULT_HTTP_PORT},\"timestamp\":{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}}}";
-                    byte[] data = Encoding.UTF8.GetBytes(json);
-                    var bAddrs = GetBroadcastAddresses();
-                    foreach (var addr in bAddrs)
+                    var network = _pcNetwork;
+                    if (network?.Broadcast is IPAddress destination)
                     {
                         try
                         {
-                            await udp.SendAsync(data, data.Length, new IPEndPoint(addr, UDP_DISCOVERY_PORT));
+                            using var udp = new UdpClient(new IPEndPoint(network.Address, 0));
+                            udp.EnableBroadcast = true;
+                            var data = JsonSerializer.SerializeToUtf8Bytes(new
+                            {
+                                type = "castdrive_beacon",
+                                role = "pc_display_server",
+                                name = $"{Environment.MachineName} (PC Display)",
+                                ip = network.Address.ToString(),
+                                port = DEFAULT_TCP_PORT,
+                                tcpPort = DEFAULT_TCP_PORT,
+                                webPort = DEFAULT_HTTP_PORT,
+                                timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+                            });
+                            await udp.SendAsync(data, data.Length, new IPEndPoint(destination, UDP_DISCOVERY_PORT));
                         }
-                        catch { }
+                        catch (SocketException) { }
                     }
+                    await Task.Delay(1500, token);
                 }
-                catch { }
-
-                await Task.Delay(1500, token);
             }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         }
 
         private async Task ScreenCaptureLoop(int targetFps, int jpegQuality, CancellationToken token)
