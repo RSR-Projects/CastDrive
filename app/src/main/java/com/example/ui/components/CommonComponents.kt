@@ -34,6 +34,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.activity.compose.LocalActivity
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,7 +99,7 @@ fun AppHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Default.DirectionsCar,
-                        contentDescription = "CastDrive Logo",
+                        contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_264),
                         tint = AutoCyanPrimary,
                         modifier = Modifier.size(26.dp)
                     )
@@ -106,7 +113,7 @@ fun AppHeader(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "CastDrive",
+                            text = com.example.i18n.CnStrings.get(com.example.R.string.cn_265),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = AutoTextPrimary,
@@ -120,7 +127,7 @@ fun AppHeader(
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = "LOW LATENCY",
+                                text = com.example.i18n.CnStrings.get(com.example.R.string.cn_266),
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = AutoCyanPrimary,
@@ -131,10 +138,10 @@ fun AppHeader(
                     }
 
                     val connText = when {
-                        primaryNetwork?.isUsbTethering == true -> "⚡ USB Tethering Active (${primaryNetwork.ipAddress})"
-                        primaryNetwork?.isHotspot == true -> "📡 Wi-Fi Hotspot Active (${primaryNetwork.ipAddress})"
-                        primaryNetwork != null -> "📶 Wi-Fi (${primaryNetwork.ipAddress})"
-                        else -> "No Network Detected"
+                        primaryNetwork?.isUsbTethering == true -> com.example.i18n.CnStrings.get(com.example.R.string.cn_267, primaryNetwork.ipAddress)
+                        primaryNetwork?.isHotspot == true -> com.example.i18n.CnStrings.get(com.example.R.string.cn_268, primaryNetwork.ipAddress)
+                        primaryNetwork != null -> com.example.i18n.CnStrings.get(com.example.R.string.cn_269, primaryNetwork.ipAddress)
+                        else -> com.example.i18n.CnStrings.get(com.example.R.string.cn_270)
                     }
 
                     Text(
@@ -147,6 +154,22 @@ fun AppHeader(
                 }
             }
 
+            val activity = LocalActivity.current
+            var menuOpen by remember { mutableStateOf(false) }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Default.Language, androidx.compose.ui.res.stringResource(com.example.R.string.ui_language), tint = AutoSkySecondary)
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    val system = androidx.compose.ui.res.stringResource(com.example.R.string.system_language)
+                    for ((tag, label) in listOf("" to system, "en" to "English", "zh-CN" to "简体中文")) {
+                        DropdownMenuItem(text = { Text(label) }, onClick = {
+                            menuOpen = false
+                            activity?.let { com.example.i18n.AppLanguage.select(it, tag) }
+                        })
+                    }
+                }
+            }
             IconButton(
                 onClick = onRefreshNetworks,
                 modifier = Modifier
@@ -155,7 +178,7 @@ fun AppHeader(
             ) {
                 Icon(
                     imageVector = Icons.Default.Refresh,
-                    contentDescription = "Refresh Networks",
+                    contentDescription = com.example.i18n.CnStrings.get(com.example.R.string.cn_272),
                     tint = AutoSkySecondary
                 )
             }
@@ -183,8 +206,8 @@ fun RoleSelectorTabs(
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         RoleTabItem(
-            title = "Cast Phone",
-            subtitle = "Transmitter",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_273),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_274),
             icon = Icons.Default.Cast,
             isSelected = selectedRole == AppRole.SENDER,
             testTag = "tab_sender",
@@ -193,8 +216,8 @@ fun RoleSelectorTabs(
         )
 
         RoleTabItem(
-            title = "Car Stereo",
-            subtitle = "Receiver",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_276),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_277),
             icon = Icons.Default.DirectionsCar,
             isSelected = selectedRole == AppRole.RECEIVER,
             testTag = "tab_receiver",
@@ -203,8 +226,8 @@ fun RoleSelectorTabs(
         )
 
         RoleTabItem(
-            title = "Browser",
-            subtitle = "Zero Install",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_279),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_280),
             icon = Icons.Default.Language,
             isSelected = selectedRole == AppRole.WEB_GUIDE,
             testTag = "tab_web_guide",
@@ -213,8 +236,8 @@ fun RoleSelectorTabs(
         )
 
         RoleTabItem(
-            title = "PC Display",
-            subtitle = "Second Screen",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_282),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_283),
             icon = Icons.Default.DesktopWindows,
             isSelected = selectedRole == AppRole.PC_DISPLAY,
             testTag = "tab_pc_display",
@@ -223,8 +246,8 @@ fun RoleSelectorTabs(
         )
 
         RoleTabItem(
-            title = "Setup",
-            subtitle = "How-To",
+            title = com.example.i18n.CnStrings.get(com.example.R.string.cn_285),
+            subtitle = com.example.i18n.CnStrings.get(com.example.R.string.cn_286),
             icon = Icons.Default.HelpOutline,
             isSelected = selectedRole == AppRole.GUIDE,
             testTag = "tab_guide",
