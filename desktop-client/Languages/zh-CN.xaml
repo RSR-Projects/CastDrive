@@ -136,4 +136,11 @@
 </sys:String>
     <sys:String x:Key="StatusWouldyouliketoopentheofficialopensourceGitHubreleasepagetodownloa" xml:space="preserve">是否打开该项目的 GitHub 官方发布页，查看并下载安装程序？</sys:String>
     <sys:String x:Key="UiFollowSystemLanguage">跟随系统</sys:String>
+    <sys:String x:Key="UiPcNetworkPicker">第二屏网卡</sys:String>
+    <sys:String x:Key="UiPcNetworkAuto">自动选择网卡</sys:String>
+    <sys:String x:Key="UiPcNetworkStopped">选择网卡</sys:String>
+    <sys:String x:Key="UiPcNetworkUnavailable">没有可用网卡</sys:String>
+    <sys:String x:Key="UiPcNetworkSelected">{0} · {1}（服务未启动）</sys:String>
+    <sys:String x:Key="UiChoosePhone">选择手机</sys:String>
+    <sys:String x:Key="UiNoPhonesDiscovered">未发现手机。请先在手机上启动投屏发送。</sys:String>
 </ResourceDictionary>

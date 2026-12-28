@@ -7,6 +7,7 @@
         Title="{DynamicResource UiCastDriveAutomotiveScreenMirroringSecondDisplay}" Height="880" Width="1200"
         MinHeight="600" MinWidth="850"
         WindowStartupLocation="CenterScreen"
+        Icon="Assets/CastDrive.ico"
         Background="#080D1A"
         Language="{DynamicResource WindowLanguage}" FontFamily="{DynamicResource WindowFont}"
         KeyDown="Window_KeyDown">
@@ -115,6 +116,104 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        <Style x:Key="CockpitLanguageItem" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource AutoSkySecondary}" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBackground" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBackground" Property="Background" Value="#2638BDF8" />
+                            </Trigger>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBackground" Property="Background" Value="#253554" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CockpitLanguagePicker" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{StaticResource AutoSkySecondary}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="MinWidth" Value="116" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource CockpitLanguageItem}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
+                                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Chrome" Background="{StaticResource AutoSurfaceElevated}"
+                                                BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="10" Padding="10,0">
+                                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource AutoSkySecondary}" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource AutoSkySecondary}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                                <Grid IsHitTestVisible="False">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Viewbox x:Name="PickerGlobe" Width="15" Height="15" Margin="0,0,7,0">
+                                        <Canvas Width="20" Height="20">
+                                            <Path Stroke="{StaticResource AutoSkySecondary}" StrokeThickness="1.5"
+                                                  Data="M 10,1 A 9,9 0 1 1 10,19 A 9,9 0 1 1 10,1 M 10,1 A 4,9 0 1 1 10,19 A 4,9 0 1 1 10,1 M 1,10 L 19,10" />
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock Grid.Column="1" Text="{TemplateBinding SelectionBoxItem}"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <Path Grid.Column="2" Data="M 0,0 L 3.5,3.5 L 7,0" Stroke="{TemplateBinding Foreground}"
+                                          StrokeThickness="1.3" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </Grid>
+                            </ToggleButton>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True"
+                                   VerticalOffset="4" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                <Border Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}"
+                                        BorderThickness="1" CornerRadius="10" Padding="4" MinWidth="{TemplateBinding ActualWidth}">
+                                    <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="Compact">
+                                <Setter TargetName="PickerGlobe" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CockpitSettingsItem" TargetType="ComboBoxItem" BasedOn="{StaticResource CockpitLanguageItem}">
+            <Setter Property="Foreground" Value="{StaticResource AutoCyanPrimary}" />
+        </Style>
+        <Style x:Key="CockpitSettingsPicker" TargetType="ComboBox" BasedOn="{StaticResource CockpitLanguagePicker}">
+            <Setter Property="Tag" Value="Compact" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Foreground" Value="{StaticResource AutoCyanPrimary}" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource CockpitSettingsItem}" />
+        </Style>
     </Window.Resources>
 
     <Grid>
@@ -131,25 +230,30 @@
 
         <!-- 1. COCKPIT HEADER (Matched to Android AppHeader) -->
         <Border Grid.Row="0" Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="0,0,0,1" Padding="18,12">
-            <DockPanel LastChildFill="True">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
                 <!-- Branding -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="42" Height="42" CornerRadius="10" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" Margin="0,0,14,0">
-                        <TextBlock Text="🚗" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="🚗" FontSize="22" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="CastDrive" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,8,0" />
+                            <TextBlock x:Name="TxtHeaderBrand" Text="CastDrive" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" Margin="0,0,8,0" />
                             <Border Background="#2600F5D4" CornerRadius="4" Padding="6,2">
                                 <TextBlock Text="{DynamicResource UiLOWLATENCY}" FontSize="9" FontWeight="ExtraBold" Foreground="{StaticResource AutoCyanPrimary}" />
                             </Border>
                         </StackPanel>
+
                         <TextBlock x:Name="TxtHeaderNetwork" Text="{DynamicResource UiLocalNetworkActive}" FontSize="12" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
                     </StackPanel>
                 </StackPanel>
 
                 <!-- Refresh & Status -->
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <!-- Status Badge -->
                     <Border Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="12,5" Margin="0,0,10,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -158,14 +262,15 @@
                         </StackPanel>
                     </Border>
 
-                    <ComboBox x:Name="UiLanguage" MinWidth="124" Margin="0,0,6,0" VerticalContentAlignment="Center" AutomationProperties.Name="Language / 语言">
+                    <ComboBox x:Name="UiLanguage" Style="{StaticResource CockpitLanguagePicker}" Margin="0,0,8,0" AutomationProperties.Name="Language / 语言">
                         <ComboBoxItem Tag="system" Content="{DynamicResource UiFollowSystemLanguage}" />
                         <ComboBoxItem Tag="en">English</ComboBoxItem>
                         <ComboBoxItem Tag="zh-CN">简体中文</ComboBoxItem>
+
                     </ComboBox>
-                    <Button x:Name="BtnRefreshNet" Content="{DynamicResource UiRefresh}" Style="{StaticResource CockpitBtn}" Padding="10,6" Click="BtnRefreshNet_Click" ToolTip="{DynamicResource UiRefreshDisplaysNetwork}" />
+                    <Button x:Name="BtnRefreshNet" Foreground="{StaticResource AutoSkySecondary}" Content="{DynamicResource UiRefresh}" Style="{StaticResource CockpitBtn}" Padding="10,6" Click="BtnRefreshNet_Click" ToolTip="{DynamicResource UiRefreshDisplaysNetwork}" />
                 </StackPanel>
-            </DockPanel>
+            </Grid>
         </Border>
 
         <!-- 2. SEGMENTED MODE SELECTOR TABS (Matched to RoleSelectorTabs) -->
@@ -221,9 +326,9 @@
 
                 <!-- Receiver Control Bar -->
                 <Border Grid.Row="0" Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="0,0,0,1" Padding="14,8">
-                    <DockPanel LastChildFill="True">
+                    <WrapPanel x:Name="ReceiverToolbar" Orientation="Horizontal">
                         <!-- Right Controls -->
-                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                        <StackPanel x:Name="ReceiverPlaybackControls" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3,24,3">
                             <CheckBox x:Name="ChkAudio" Content="{DynamicResource UiAudio}" IsChecked="True" Foreground="{StaticResource AutoTextPrimary}" VerticalAlignment="Center" Margin="0,0,12,0" Checked="ChkAudio_Changed" Unchecked="ChkAudio_Changed" />
                             <Button x:Name="BtnAspect" Content="{DynamicResource UiFitFill}" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnAspect_Click" />
                             <Button x:Name="BtnRotate" Content="{DynamicResource UiRotate}" Style="{StaticResource CockpitBtn}" Margin="0,0,6,0" Click="BtnRotate_Click" />
@@ -231,17 +336,85 @@
                         </StackPanel>
 
                         <!-- Left IP Input -->
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource UiPhoneIP}" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
-                            <TextBox x:Name="TxtIpAddress" Width="170" Height="34" FontSize="14" FontWeight="SemiBold"
-                                     VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
-                                     Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}"
-                                     BorderBrush="{StaticResource AutoBorder}" BorderThickness="1"
-                                     Margin="0,0,10,0" Text="192.168.1.100" />
+                        <StackPanel x:Name="ReceiverPhoneControls" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3">
+                            <TextBlock Text="{DynamicResource UiPhoneIP}" Foreground="{StaticResource AutoTextSecondary}" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="SemiBold" />
+                            <Border x:Name="PhoneIpFrame" Width="170" Height="34" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoBorder}"
+                                    BorderThickness="1" CornerRadius="8" Margin="0,0,10,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="30" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TxtIpAddress" FontSize="14" FontWeight="SemiBold" BorderThickness="0"
+                                             VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                             Background="Transparent" Foreground="{StaticResource AutoTextPrimary}" CaretBrush="{StaticResource AutoTextPrimary}"
+                                             AutomationProperties.Name="{DynamicResource UiPhoneIP}" TextChanged="TxtIpAddress_TextChanged" />
+                                    <Button x:Name="BtnPhonePicker" Grid.Column="1" Click="BtnPhonePicker_Click" Cursor="Hand" Background="Transparent"
+                                            AutomationProperties.Name="{DynamicResource UiChoosePhone}" ToolTip="{DynamicResource UiChoosePhone}">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="PickerChrome" CornerRadius="0,7,7,0" Background="{TemplateBinding Background}">
+                                                    <Path x:Name="Chevron" Data="M 0,0 L 4,4 L 8,0" Stroke="{StaticResource AutoSkySecondary}"
+                                                          StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="PickerChrome" Property="Background" Value="#253554" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                                        <Setter TargetName="PickerChrome" Property="Background" Value="#253554" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="Chevron" Property="Opacity" Value="0.4" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                        <Button.ContextMenu>
+                                            <ContextMenu MinWidth="260" MaxWidth="520" Placement="Bottom" VerticalOffset="8"
+                                                         Background="{StaticResource AutoSurfaceElevated}" Foreground="{StaticResource AutoTextPrimary}"
+                                                         BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" Padding="6">
+                                                <ContextMenu.Template>
+                                                    <ControlTemplate TargetType="ContextMenu">
+                                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                            <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
+                                                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                                            </ScrollViewer>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </ContextMenu.Template>
+                                                <ContextMenu.Resources>
+                                                    <Style x:Key="PhoneMenuRow" TargetType="MenuItem">
+                                                        <Setter Property="Foreground" Value="{StaticResource AutoTextPrimary}" />
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="MenuItem">
+                                                                    <Border x:Name="MenuChrome" Background="Transparent" CornerRadius="6" Padding="12,9">
+                                                                        <ContentPresenter ContentSource="Header" />
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsHighlighted" Value="True">
+                                                                            <Setter TargetName="MenuChrome" Property="Background" Value="#253554" />
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsEnabled" Value="False">
+                                                                            <Setter Property="Foreground" Value="{StaticResource AutoTextSecondary}" />
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </ContextMenu.Resources>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </Grid>
+                            </Border>
                             <Button x:Name="BtnConnect" Content="{DynamicResource UiCONNECT}" Style="{StaticResource PrimaryCyanBtn}" Height="34" Click="BtnConnect_Click" Margin="0,0,6,0" />
                             <Button x:Name="BtnDisconnect" Content="{DynamicResource UiDISCONNECT}" Style="{StaticResource DangerRedBtn}" Height="34" Click="BtnDisconnect_Click" Visibility="Collapsed" />
                         </StackPanel>
-                    </DockPanel>
+                    </WrapPanel>
                 </Border>
 
                 <!-- Stage -->
@@ -251,7 +424,7 @@
                         <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="18" Padding="36" MaxWidth="640">
                             <StackPanel HorizontalAlignment="Center">
                                 <Border Width="72" Height="72" CornerRadius="36" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" HorizontalAlignment="Center" Margin="0,0,0,16">
-                                    <TextBlock Text="📲" FontSize="36" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock Text="📲" FontSize="36" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <TextBlock Text="{DynamicResource UiReadytoReceivePhoneMirror}" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AutoTextPrimary}" HorizontalAlignment="Center" Margin="0,0,0,6" />
                                 <TextBlock Text="{DynamicResource UiConnectyourAndroidphonetodisplaythescreenwithrealtimereversetouch}" FontSize="13" Foreground="{StaticResource AutoTextSecondary}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
@@ -308,7 +481,7 @@
                     <Border Background="{StaticResource AutoSurface}" BorderBrush="{StaticResource AutoBorder}" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,18">
                         <DockPanel LastChildFill="True">
                             <Border Width="56" Height="56" CornerRadius="14" Background="{StaticResource AutoSurfaceElevated}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" Margin="0,0,16,0">
-                                <TextBlock Text="🖥️" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock Text="🖥️" FontSize="28" Foreground="{StaticResource AutoCyanPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
@@ -359,35 +532,36 @@
                             <Grid Margin="0,0,0,14">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="20" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                                <!-- Target Display / Workspace Mode -->
-                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                                    <DockPanel LastChildFill="True" Margin="0,0,0,6">
-                                        <Button x:Name="BtnRefreshMonitors" DockPanel.Dock="Right" Content="{DynamicResource UiRefreshMonitors}" Style="{StaticResource CockpitBtn}" Padding="8,2" FontSize="11" Click="BtnRefreshMonitors_Click" ToolTip="{DynamicResource UiDetectnewlyconnectedorenabledmonitors}" />
-                                        <TextBlock Text="{DynamicResource UiScreenWorkspaceTarget}" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" VerticalAlignment="Center" />
-                                    </DockPanel>
-                                    <ComboBox x:Name="CmbTargetMode" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}" SelectionChanged="CmbTargetMode_SelectionChanged" />
-                                    <TextBlock x:Name="TxtSelectedTargetInfo" Text="{DynamicResource UiStreamingDisplay2Extended2ndMonitor}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,6,0,0" />
-                                </StackPanel>
+                                <DockPanel Grid.Row="0" Grid.Column="0" LastChildFill="True" Margin="0,0,0,6">
+                                    <Button x:Name="BtnRefreshMonitors" DockPanel.Dock="Right" Content="{DynamicResource UiRefreshMonitors}" Style="{StaticResource CockpitBtn}" Padding="8,2" FontSize="11" Click="BtnRefreshMonitors_Click" ToolTip="{DynamicResource UiDetectnewlyconnectedorenabledmonitors}" />
+                                    <TextBlock Text="{DynamicResource UiScreenWorkspaceTarget}" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="{DynamicResource UiPerformancePreset}" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,6" />
 
-                                <!-- Framerate / Quality -->
-                                <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                    <TextBlock Text="{DynamicResource UiPerformancePreset}" Foreground="{StaticResource AutoTextSecondary}" FontSize="12" Margin="0,0,0,6" />
-                                    <ComboBox x:Name="CmbQuality" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}">
-                                        <ComboBoxItem Content="{DynamicResource UiUltraFast60FPSNativeUncroppedDPI}" IsSelected="True" />
-                                        <ComboBoxItem Content="{DynamicResource UiBalanced30FPSCrispSmooth}" />
-                                        <ComboBoxItem Content="{DynamicResource UiHighResolutionFullNativeResolution}" />
-                                    </ComboBox>
-                                </StackPanel>
+                                <ComboBox x:Name="CmbTargetMode" Grid.Row="1" Grid.Column="0" Style="{StaticResource CockpitSettingsPicker}" SelectionChanged="CmbTargetMode_SelectionChanged" />
+                                <ComboBox x:Name="CmbQuality" Grid.Row="1" Grid.Column="2" Style="{StaticResource CockpitSettingsPicker}">
+                                    <ComboBoxItem Content="{DynamicResource UiUltraFast60FPSNativeUncroppedDPI}" IsSelected="True" />
+                                    <ComboBoxItem Content="{DynamicResource UiBalanced30FPSCrispSmooth}" />
+                                    <ComboBoxItem Content="{DynamicResource UiHighResolutionFullNativeResolution}" />
+                                </ComboBox>
+                                <TextBlock x:Name="TxtSelectedTargetInfo" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                           Text="{DynamicResource UiStreamingDisplay2Extended2ndMonitor}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AutoCyanPrimary}" Margin="0,6,0,0" />
                             </Grid>
 
                             <!-- Window selector (if App Window mode selected) -->
                             <StackPanel x:Name="PanelWindowSelector" Visibility="Collapsed" Margin="0,0,0,14">
                                 <DockPanel LastChildFill="True">
                                     <Button DockPanel.Dock="Right" Content="{DynamicResource UiRefreshWindows}" Style="{StaticResource CockpitBtn}" Height="36" Margin="10,0,0,0" Click="BtnRefreshWindows_Click" />
-                                    <ComboBox x:Name="CmbWindowsList" Height="36" Background="{StaticResource AutoSurfaceElevated}" Foreground="#10192A" BorderBrush="{StaticResource AutoBorder}" />
+                                    <ComboBox x:Name="CmbWindowsList" Style="{StaticResource CockpitSettingsPicker}" />
                                 </DockPanel>
                             </StackPanel>
 
@@ -398,14 +572,25 @@
                             </StackPanel>
 
                             <!-- Active Server Info -->
-                            <Border x:Name="ServerActiveBanner" Visibility="Collapsed" Background="{StaticResource AutoCarbon}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,16,0,0">
-                                <DockPanel LastChildFill="True">
-                                    <Ellipse Width="10" Height="10" Fill="{StaticResource AutoCyanPrimary}" Margin="0,0,10,0" VerticalAlignment="Center" />
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock x:Name="TxtServerStatus" Text="{DynamicResource UiServerrunningonport8088BroadcastingUDPbeacon}" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" FontSize="13" />
-                                        <TextBlock x:Name="TxtServerStats" Text="{DynamicResource UiStreaming0FPS0ClientsConnected}" FontSize="11" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
+                            <Border x:Name="ServerActiveBanner" Background="{StaticResource AutoCarbon}" BorderBrush="{StaticResource AutoCyanPrimary}" BorderThickness="1" CornerRadius="10" Padding="12,8" Margin="0,14,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource AutoCyanPrimary}" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <TextBlock x:Name="TxtServerStatus" Text="{DynamicResource UiPcNetworkStopped}" FontWeight="Bold" Foreground="{StaticResource AutoCyanPrimary}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock x:Name="TxtServerStats" Visibility="Collapsed" Text="{DynamicResource UiStreaming0FPS0ClientsConnected}" FontSize="11" Foreground="{StaticResource AutoTextSecondary}" Margin="0,2,0,0" />
                                     </StackPanel>
-                                </DockPanel>
+                                    <ComboBox x:Name="PcNetworkPicker" Grid.Column="2" Tag="Compact" Width="184" Height="30" FontSize="12"
+                                              Style="{StaticResource CockpitLanguagePicker}" VerticalAlignment="Center"
+                                              AutomationProperties.Name="{DynamicResource UiPcNetworkPicker}"
+                                              ToolTip="{DynamicResource UiPcNetworkPicker}"
+                                              DropDownOpened="PcNetworkPicker_DropDownOpened"
+                                              SelectionChanged="PcNetworkPicker_SelectionChanged" />
+                                </Grid>
                             </Border>
                         </StackPanel>
                     </Border>

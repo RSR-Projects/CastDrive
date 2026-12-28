@@ -136,4 +136,11 @@ Error: {2}</sys:String>
 </sys:String>
     <sys:String x:Key="StatusWouldyouliketoopentheofficialopensourceGitHubreleasepagetodownloa" xml:space="preserve">Would you like to open the official open-source GitHub release page to download the 1-click installer?</sys:String>
     <sys:String x:Key="UiFollowSystemLanguage">Follow system</sys:String>
+    <sys:String x:Key="UiPcNetworkPicker">PC display network adapter</sys:String>
+    <sys:String x:Key="UiPcNetworkAuto">Automatic adapter</sys:String>
+    <sys:String x:Key="UiPcNetworkStopped">Select a network adapter</sys:String>
+    <sys:String x:Key="UiPcNetworkUnavailable">No usable network adapter</sys:String>
+    <sys:String x:Key="UiPcNetworkSelected">{0} · {1} (server stopped)</sys:String>
+    <sys:String x:Key="UiChoosePhone">Choose phone</sys:String>
+    <sys:String x:Key="UiNoPhonesDiscovered">No phones found. Start the sender on your phone.</sys:String>
 </ResourceDictionary>
